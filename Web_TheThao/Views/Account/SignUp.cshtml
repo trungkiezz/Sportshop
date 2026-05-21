@@ -1,0 +1,166 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignUp</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/BoostrapIcons/font/bootstrap-icons.css" rel="stylesheet" />
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+</head>
+<body class="bg-light">
+    <div class="container-fluid min-vh-100">
+        <div class="row min-vh-100">
+            <div class="col-lg-7 d-none d-lg-flex bg-dark text-white align-items-center justify-content-center flex-column text-center p-5" style="background: linear-gradient(135deg, rgba(10, 37, 64, 0.85), rgba(10, 37, 64, 0.65)), url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438') center/cover no-repeat fixed; position: relative; overflow: hidden; ">
+                <a href="/Home/Home/" class="fw-bold fs-1 nav-link mb-3 position-absolute top-0 start-0 p-5">SPORT</a>
+                <h3 class="fw-bold fs-1">NĂNG LƯỢNG CHO MỌI CUỘC CHƠI</h3>
+                <p class="text-white mt-3">
+                    Gym • Bóng đá • Chạy bộ • Thể thao chuyên nghiệp
+                </p>
+                <p class="text-white">Hàng ngàn sản phẩm chính hãng đang chờ bạn.</p>
+
+                <div class="d-flex justify-content-between">
+                    <div class="p-3">
+                        <i class="bi bi-trophy text-warning fs-5"></i>
+                        <p>Top thương hiệu</p>
+                    </div>
+                    <div class="p-3">
+                        <i class="bi bi-truck fs-5"></i>
+                        <p>Top thương hiệu</p>
+                    </div>
+                    <div class="p-3">
+                        <i class="bi bi-shield-check text-success fs-5"></i>
+                        <p>Top thương hiệu</p>
+                    </div>
+                </div>
+                <p class="text-white-50">Hơn 80.000+ vận động viên đã tin tưởng Sport</p>
+            </div>
+
+            <div class="col-12 col-lg-5 d-flex align-items-center justify-content-center">
+                <div class="d-flex align-items-center justify-content-around">
+                    <div class="w-100 px-4" style="max-width:800px;">
+                        <div class="mb-4">
+                            <h2 class="fw-bold">Tạo tài khoản mới</h2>
+                            <p class="text-muted">
+                                Khám phá những sản phẩm thể thao tuyệt vời của chúng tôi ngay hôm nay.
+                            </p>
+                        </div>
+                        <form action="/Account/SignUp" method="post">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Họ và tên</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-person"></i>
+                                    </span>
+                                    <input type="text"
+                                           class="form-control"
+                                           name="Ten"
+                                           placeholder="Nguyễn Văn A" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Địa chỉ Email</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-envelope"></i>
+                                    </span>
+                                    <input type="email"
+                                           class="form-control"
+                                           name="Email"
+                                           placeholder="example@email.com" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Mật khẩu</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-lock"></i>
+                                        </span>
+                                        <input type="password"
+                                               class="form-control password"
+                                               name="MK"
+                                               placeholder="••••" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Xác nhận mật khẩu</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-shield-lock"></i>
+                                        </span>
+                                        <input type="password"
+                                               class="form-control password"
+                                               name="XNMK"
+                                               placeholder="••••" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Địa chỉ</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-geo-alt"></i>
+                                        </span>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               name="DiaChi"
+                                               placeholder="Hà Nội" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold">Số điện thoại</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-telephone"></i>
+                                        </span>
+
+                                        <input type="text"
+                                               class="form-control"
+                                               name="SoDienThoai"
+                                               placeholder="0123456789" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input"
+                                       type="checkbox" onclick="togglePassword()">
+                                <label class="form-check-label text-muted">
+                                    Hiện mật khẩu
+                                </label>
+                            </div>
+                            <span class="text-danger fs-6 py-4">@ViewBag.Error</span>
+                            <button type="submit" class="btn btn-primary w-100">
+                                Đăng ký
+                            </button>
+                        </form>
+                        <div class="text-center mt-4">
+                            <p class="text-muted">
+                                Đã có tài khoản?
+                                <a href="/Account/SignIn"
+                                   class="fw-bold text-primary text-decoration-none">
+                                    Đăng nhập
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function togglePassword() {
+            var x = document.getElementsByClassName("password");
+            for (var i = 0; i < x.length; i++) {
+                x[i].type = x[i].type === "password" ? "text" : "password";
+            }
+        }
+    </script>
+</body>
+</html>

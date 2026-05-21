@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="ba6e41d66c63485985be024418a56f97" Name="Diagram1" ZoomLevel="102">
+        <EntityTypeShape EntityType="SportModel.Banner" Width="1.5" PointX="8.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SportModel.BienTheSanPham" Width="1.5" PointX="8.25" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="SportModel.ChiTietDonHang" Width="1.5" PointX="10.5" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SportModel.DanhGia" Width="1.5" PointX="5.25" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SportModel.DanhMuc" Width="1.5" PointX="0.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SportModel.DonHang" Width="1.5" PointX="8.25" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SportModel.GioHang" Width="1.5" PointX="10.5" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SportModel.GioiTinh" Width="1.5" PointX="0.75" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SportModel.MauSac" Width="1.5" PointX="6" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SportModel.SanPham" Width="1.5" PointX="3" PointY="6.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SportModel.Size" Width="1.5" PointX="6" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="SportModel.TaiKhoan" Width="1.5" PointX="3" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SportModel.TheThao" Width="1.5" PointX="0.75" PointY="11" IsExpanded="true" />
+        <AssociationConnector Association="SportModel.FK__BienTheSa__MaMau__5EBF139D" ManuallyRouted="false" />
+        <AssociationConnector Association="SportModel.FK__BienTheSa__MaSan__5DCAEF64" ManuallyRouted="false" />
+        <AssociationConnector Association="SportModel.FK__BienTheSa__MaSiz__5FB337D6" ManuallyRouted="false" />
+        <AssociationConnector Association="SportModel.FK__ChiTietDo__MaBie__6B24EA82" ManuallyRouted="false" />
+        <AssociationConnector Association="SportModel.FK__GioHang__MaBienT__6383C8BA" ManuallyRouted="false" />
+        <AssociationConnector Association="SportModel.FK__ChiTietDo__MaDon__6A30C649" ManuallyRouted="false" />
+        <AssociationConnector Association="SportModel.FK__DanhGia__MaSanPh__778AC167" ManuallyRouted="false" />
+        <AssociationConnector Association="SportModel.FK__DanhGia__MaTaiKh__76969D2E" ManuallyRouted="false" />
+        <AssociationConnector Association="SportModel.FK__SanPham__MaDanhM__5629CD9C" ManuallyRouted="false" />
+        <AssociationConnector Association="SportModel.FK__DonHang__MaTaiKh__66603565" ManuallyRouted="false" />
+        <AssociationConnector Association="SportModel.FK__GioHang__MaTaiKh__628FA481" ManuallyRouted="false" />
+        <AssociationConnector Association="SportModel.FK__SanPham__MaGioiT__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="SportModel.FK__SanPham__MaTheTh__5812160E" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="SportModel.AnhSanPham" Width="1.5" PointX="5.25" PointY="8" />
+        <EntityTypeShape EntityType="SportModel.Sale" Width="1.5" PointX="3" PointY="12" />
+        <EntityTypeShape EntityType="SportModel.SanPham_Sale" Width="1.5" PointX="5.25" PointY="10.75" />
+        <AssociationConnector Association="SportModel.FK__AnhSanPha__MaSan__29221CFB" />
+        <AssociationConnector Association="SportModel.FK__SanPham_S__MaDan__2FCF1A8A" />
+        <AssociationConnector Association="SportModel.FK__SanPham_S__MaSal__2DE6D218" />
+        <AssociationConnector Association="SportModel.FK__SanPham_S__MaSan__2EDAF651" />
+        <AssociationConnector Association="SportModel.FK__SanPham_S__MaThe__30C33EC3" />
+        <AssociationConnector Association="SportModel.FK_DanhGia_DonHang" />
+        <AssociationConnector Association="SportModel.FK_SanPhamSale_GioiTinh" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

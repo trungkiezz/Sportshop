@@ -1,0 +1,583 @@
+﻿@model IEnumerable<Web_TheThao.Models.SanPhamViewModel>
+@{
+    ViewBag.Title = "Sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+    <style>
+        :root {
+            --primary-color: #e63e30;
+            --dark: #111;
+            --light: #f8f9fa;
+        }
+
+        .main-container {
+            max-width: 1480px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            font-size: 2.6rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 30px 0 50px;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+        }
+
+        .filter-sidebar {
+            background: white;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 25px;
+            height: fit-content;
+        }
+
+        .filter-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: var(--dark);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 12px;
+        }
+
+        .form-check {
+            margin-bottom: 12px;
+            padding-left: 32px;
+        }
+
+        .form-check-input {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .form-check-label {
+            cursor: pointer;
+            font-size: 15px;
+            color: #444;
+            font-weight: 500;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(230, 62, 48, 0.15);
+        }
+
+        .product-img-wrap {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            background: #f9f9f9;
+            overflow: hidden;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.15);
+        }
+
+        .badge-sale {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            background: var(--primary-color);
+            color: white;
+            padding: 6px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(230, 62, 48, 0.3);
+            z-index: 5;
+        }
+
+        .badge-stock {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            padding: 5px 14px;
+            font-size: 12.5px;
+            font-weight: 700;
+            border-radius: 50px;
+            z-index: 5;
+        }
+
+        .quick-view {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(17, 17, 17, 0.85);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0;
+            transition: all 0.4s ease;
+            white-space: nowrap;
+        }
+
+        .product-card:hover .quick-view {
+            opacity: 1;
+            bottom: 30px;
+        }
+
+        .product-info {
+            padding: 22px 20px 26px;
+        }
+
+        .product-name {
+            font-weight: 700;
+            font-size: 1.22rem;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            height: 3.2em;
+        }
+
+        .price-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .price-group {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: nowrap;
+            min-width: 0;
+        }
+
+        .product-price {
+            font-weight: 800;
+            font-size: 1.45rem;
+            color: var(--primary-color);
+            white-space: nowrap;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.05rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .sold-info {
+            font-size: 0.95rem;
+            color: #666;
+            white-space: nowrap;
+        }
+
+        .sort-container {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .form-select {
+            border-radius: 50px;
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+            font-weight: 500;
+        }
+
+        .pagination .page-link {
+            border-radius: 12px;
+            margin: 0 4px;
+            padding: 10px 18px;
+            color: var(--primary-color);
+            border: 1px solid #eee;
+            transition: all 0.2s;
+        }
+
+        .pagination .page-link:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .pagination .page-item.active .page-link {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        @@media (max-width: 992px) {
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+                gap: 24px;
+            }
+            .filter-sidebar {
+                position: static;
+            }
+        }
+    </style>
+<body>
+    <div class="main-container">
+        @if (ViewBag.TimKiem != null)
+        {
+            <div class="search-result-header text-center mb-5">
+                <div class="d-inline-flex align-items-center gap-3 mb-3">
+                    <i class="bi bi-search fs-1 text-warning"></i>
+                    <h2 class="fw-bold mb-0 text-dark" style="font-size: 2.4rem; letter-spacing: -0.8px;">
+                        Kết quả tìm kiếm cho "@ViewBag.TimKiem"
+                    </h2>
+                </div>
+                <p class="text-muted mt-3 fs-5">Hiển thị tất cả sản phẩm phù hợp với từ khóa của bạn</p>
+            </div>
+        }
+        else
+        {
+            <div class="default-header text-center mb-5">
+                <span class="d-block text-uppercase text-danger fw-semibold mb-2"
+                      style="letter-spacing: 3px; font-size: 1rem;">
+                    SportShop
+                </span>
+                <h1 class="section-title fw-bold mb-0"
+                    style="font-size: 3rem; letter-spacing: -1.2px; line-height: 1;">
+                    Danh Sách Sản Phẩm
+                </h1>
+                <div class="mx-auto mt-4" style="width: 80px; height: 4px; background: linear-gradient(to right, #e63e30, #ff7a5c); border-radius: 2px;"></div>
+            </div>
+        }
+
+    <div class="row g-5 justify-content-center">
+        <!-- NÚT FILTER MOBILE -->
+        <button class="btn btn-outline-danger d-lg-none mb-3" style="width:80%!important;"
+                type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#productFilter">
+            <i class="bi bi-funnel"></i> Bộ lọc
+        </button>
+
+        <!-- SIDEBAR DESKTOP -->
+        <div class="col-lg-3 col-md-4 d-none d-lg-block">
+            <form id="filterForm" method="get" class="filter-sidebar">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="fw-bold mb-0 fs-4">Bộ Lọc</h5>
+                    <a href="@Url.Action("DanhSachSP","Product")"
+                       class="btn btn-link text-muted text-decoration-none fw-medium">
+                        Xóa tất cả
+                    </a>
+                </div>
+
+                <div class="mb-5">
+                    <div class="filter-title">DANH MỤC</div>
+                    @foreach (var dm in ViewBag.DanhMuc)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="DanhMucIds"
+                                   value="@dm.MaDanhMuc"
+                                   @(ViewBag.SelectedDanhMuc != null && ViewBag.SelectedDanhMuc.Contains(dm.MaDanhMuc) ? "checked" : "") />
+                            <label class="form-check-label">@dm.TenDanhMuc</label>
+                        </div>
+                    }
+                </div>
+
+                <div class="mb-5">
+                    <div class="filter-title">THỂ THAO</div>
+                    @foreach (var sport in ViewBag.Sports)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="Sports"
+                                   value="@sport.MaTheThao"
+                                   @(ViewBag.SelectedSports != null && ViewBag.SelectedSports.Contains(sport.MaTheThao) ? "checked" : "") />
+                            <label class="form-check-label">@sport.TenTheThao</label>
+                        </div>
+                    }
+                </div>
+
+                <div class="mb-5">
+                    <div class="filter-title">GIỚI TÍNH</div>
+                    @foreach (var gender in ViewBag.Genders)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="Genders"
+                                   value="@gender.MaGioiTinh"
+                                   @(ViewBag.SelectedGenders != null && ViewBag.SelectedGenders.Contains(gender.MaGioiTinh) ? "checked" : "") />
+                            <label class="form-check-label">@gender.TenGioiTinh</label>
+                        </div>
+                    }
+                </div>
+
+                <div class="mb-5">
+                    <div class="filter-title">SIZE</div>
+                    <div class="d-flex flex-wrap gap-3">
+                        @foreach (var size in ViewBag.Sizes)
+                        {
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="Sizes"
+                                       value="@size.MaSize"
+                                       @(ViewBag.SelectedSizes != null && ViewBag.SelectedSizes.Contains(size.MaSize) ? "checked" : "") />
+                                <label class="form-check-label">@size.TenSize</label>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-danger w-100 rounded-pill py-3 fw-semibold">
+                    Áp dụng bộ lọc
+                </button>
+            </form>
+        </div>
+
+        <!-- OFFCANVAS MOBILE -->
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="productFilter">
+            <div class="offcanvas-header">
+                <h5 class="fw-bold">Bộ lọc</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+            </div>
+
+            <div class="offcanvas-body">
+                <form method="get">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold mb-0 fs-5">Bộ Lọc</h5>
+                        <a href="@Url.Action("DanhSachSP","Product")"
+                           class="btn btn-link text-muted text-decoration-none fw-medium">
+                            Xóa tất cả
+                        </a>
+                    </div>
+
+                    <!-- COPY Y NGUYÊN NỘI DUNG FILTER -->
+                    <div class="mb-4">
+                        <div class="filter-title">DANH MỤC</div>
+                        @foreach (var dm in ViewBag.DanhMuc)
+                        {
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="DanhMucIds"
+                                       value="@dm.MaDanhMuc"
+                                       @(ViewBag.SelectedDanhMuc != null && ViewBag.SelectedDanhMuc.Contains(dm.MaDanhMuc) ? "checked" : "") />
+                                <label class="form-check-label">@dm.TenDanhMuc</label>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="filter-title">THỂ THAO</div>
+                        @foreach (var sport in ViewBag.Sports)
+                        {
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="Sports"
+                                       value="@sport.MaTheThao"
+                                       @(ViewBag.SelectedSports != null && ViewBag.SelectedSports.Contains(sport.MaTheThao) ? "checked" : "") />
+                                <label class="form-check-label">@sport.TenTheThao</label>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="filter-title">GIỚI TÍNH</div>
+                        @foreach (var gender in ViewBag.Genders)
+                        {
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="Genders"
+                                       value="@gender.MaGioiTinh"
+                                       @(ViewBag.SelectedGenders != null && ViewBag.SelectedGenders.Contains(gender.MaGioiTinh) ? "checked" : "") />
+                                <label class="form-check-label">@gender.TenGioiTinh</label>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="filter-title">SIZE</div>
+                        <div class="d-flex flex-wrap gap-2">
+                            @foreach (var size in ViewBag.Sizes)
+                            {
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="Sizes"
+                                           value="@size.MaSize"
+                                           @(ViewBag.SelectedSizes != null && ViewBag.SelectedSizes.Contains(size.MaSize) ? "checked" : "") />
+                                    <label class="form-check-label">@size.TenSize</label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-danger w-100 rounded-pill py-3 fw-semibold">
+                        Áp dụng bộ lọc
+                    </button>
+
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-9 col-md-8">
+            <div class="sort-container">
+                <span class="fw-medium text-muted">Sắp xếp theo:</span>
+                <select id="sortSelect" class="form-select w-auto">
+                    <option value="" @(string.IsNullOrEmpty(ViewBag.SortBy) ? "selected" : "")>Mặc định</option>
+                    <option value="tenaz" @(ViewBag.SortBy == "tenaz" ? "selected" : "")>Tên A → Z</option>
+                    <option value="tenza" @(ViewBag.SortBy == "tenza" ? "selected" : "")>Tên Z → A</option>
+                    <option value="giatang" @(ViewBag.SortBy == "giatang" ? "selected" : "")>Giá tăng dần</option>
+                    <option value="giagiam" @(ViewBag.SortBy == "giagiam" ? "selected" : "")>Giá giảm dần</option>
+                </select>
+            </div>
+
+            <div class="product-grid">
+                @foreach (var item in Model)
+                {
+                    var sp = item.SanPham;
+                    var hethang = sp.BienTheSanPhams.Where(x => x.MaSanPham == sp.MaSanPham).Sum(x => (int?)x.SoLuongTonKho) ?? 0;
+
+                    <div class="product-card">
+                        <div class="product-img-wrap">
+                            @if (item.PhanTramGiam != null)
+                            {
+                                <span class="badge-sale">-@item.PhanTramGiam%</span>
+                            }
+
+                            @if (hethang > 0)
+                            {
+                                <a href="@Url.Action("ChiTietSP", "Product", new { id = sp.MaSanPham })">
+                                    <img src="~/IMG/SanPham/@sp.AnhBia"
+                                         class="product-img"
+                                         alt="@sp.TenSanPham"
+                                         onerror="this.src='~/images/no-image.png';" />
+                                </a>
+                            }
+                            else
+                            {
+                                <img src="~/IMG/SanPham/@sp.AnhBia"
+                                     class="product-img opacity-50"
+                                     alt="@sp.TenSanPham"
+                                     onerror="this.src='~/images/no-image.png';" />
+                            }
+
+                            @if (hethang > 0)
+                            {
+                                <span class="badge-stock badge bg-success">Còn hàng</span>
+                            }
+                            else
+                            {
+                                <span class="badge-stock badge bg-danger">Hết hàng</span>
+                            }
+
+                            <button class="quick-view btn btn-sm"
+                                    onclick="event.preventDefault(); window.location.href='@Url.Action("ChiTietSP", "Product", new { id = sp.MaSanPham })'">
+                                <i class="bi bi-eye me-1"></i> Xem nhanh
+                            </button>
+                        </div>
+
+                        <div class="product-info">
+                            @if (hethang > 0)
+                            {
+                                <h5 class="product-name">
+                                    <a href="@Url.Action("ChiTietSP", "Product", new { id = sp.MaSanPham })"
+                                       class="text-decoration-none text-dark">
+                                        @sp.TenSanPham
+                                    </a>
+                                </h5>
+                            }
+                            else
+                            {
+                                <h5 class="product-name text-muted">@sp.TenSanPham</h5>
+                            }
+
+                            <div class="price-container">
+                                <div class="price-group">
+                                    @if (item.PhanTramGiam != null)
+                                    {
+                                        <span class="old-price">@(sp.GiaBan?.ToString("N0")) ₫</span>
+                                        <span class="product-price">@(item.GiaSauGiam.ToString("N0")) ₫</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="product-price">@(sp.GiaBan?.ToString("N0")) ₫</span>
+                                    }
+                                </div>
+                                <small class="sold-info">
+                                    Đã bán <b>@sp.LuotBan</b>
+                                </small>
+                            </div>
+
+                            <div class="mt-4">
+                                @if (hethang > 0)
+                                {
+                                    <a href="@Url.Action("ChiTietSP", "Product", new { id = sp.MaSanPham })"
+                                       class="btn btn-outline-danger w-100 rounded-pill py-3 fw-semibold">
+                                        <i class="bi bi-cart-plus me-2"></i> Thêm vào giỏ hàng
+                                    </a>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-secondary w-100 rounded-pill py-3" disabled>
+                                        <i class="bi bi-cart-x me-2"></i> Hết hàng
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <ul class="pagination justify-content-center mt-5">
+                <li class="page-item @(ViewBag.CurrentPage == 1 ? "disabled" : "")">
+                    <a class="page-link" href="?page=@(ViewBag.CurrentPage - 1)&id=@ViewBag.CurrentCategoryId&sortBy=@ViewBag.SortBy">&laquo;</a>
+                </li>
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                        <a class="page-link" href="?page=@i&id=@ViewBag.CurrentCategoryId&sortBy=@ViewBag.SortBy">@i</a>
+                    </li>
+                }
+                <li class="page-item @(ViewBag.CurrentPage == ViewBag.TotalPages ? "disabled" : "")">
+                    <a class="page-link" href="?page=@(ViewBag.CurrentPage + 1)&id=@ViewBag.CurrentCategoryId&sortBy=@ViewBag.SortBy">&raquo;</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    </div>
+
+    <script>
+        document.getElementById("sortSelect").addEventListener("change", function () {
+            const value = this.value;
+            const url = new URL(window.location.href);
+            if (value) {
+                url.searchParams.set("sortBy", value);
+            } else {
+                url.searchParams.delete("sortBy");
+            }
+            url.searchParams.set("page", "1");
+            window.location.href = url.toString();
+        });
+    </script>
+</body>

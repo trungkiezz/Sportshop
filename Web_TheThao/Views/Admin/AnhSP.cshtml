@@ -1,0 +1,177 @@
+﻿@model Web_TheThao.Models.AnhSPModel
+@{
+    ViewBag.Title = "Quản lý ảnh sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .page-header {
+        background: #fff;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+    }
+
+    .card-custom {
+        border: none;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+    .image-preview-wrapper {
+        width: 100%;
+        height: 200px;
+        background: #f8f9fa;
+        border: 2px dashed #dee2e6;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        overflow: hidden;
+    }
+
+        .image-preview-wrapper img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+        }
+
+    .gallery-item img {
+        height: 180px;
+        object-fit: cover;
+        width: 100%;
+    }
+
+    .btn-action {
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-weight: 500;
+    }
+</style>
+
+<div class="container py-4">
+    @if (TempData["ThemAnhSP"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mt-5" role="alert">
+            <b>@TempData["ThemAnhSP"]</b>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["XoaAnh"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mt-5" role="alert">
+            <b>@TempData["XoaAnh"]</b>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["SuaAnh"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mt-5" role="alert">
+            <b>@TempData["SuaAnh"]</b>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    <div class="page-header d-flex justify-content-between align-items-center">
+        <div>
+            <h3 class="fw-bold text-dark mb-1">@Model.SanPham.TenSanPham</h3>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item">Sản phẩm</li>
+                    <li class="breadcrumb-item active">Quản lý hình ảnh</li>
+                </ol>
+            </nav>
+        </div>
+        <a href="/Admin/QuanLySanPham/" class="btn btn-outline-secondary btn-action">
+            <i class="fas fa-arrow-left me-2"></i> Quay lại
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card card-custom p-4">
+                <h5 class="fw-bold mb-4">Thêm hình ảnh mới</h5>
+                <form action="/Admin/AnhSP/" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="MaSanPham" value="@Model.SanPham.MaSanPham" />
+                    <div class="image-preview-wrapper" id="preview-container">
+                        <img src="https://via.placeholder.com/300x200?text=Xem+trước+ảnh" id="preview" alt="Preview" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Đường dẫn ảnh</label>
+                        <div class="input-group">
+                            <input type="file" class="form-control" name="TenAnh" id="uploadImg" placeholder="Chọn từ server..." required />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 btn-action py-2">
+                        <i class="fas fa-plus me-2"></i> Thêm vào bộ sưu tập
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card card-custom p-4">
+                <h5 class="fw-bold mb-4">Bộ sưu tập hiện tại (@Model.ListAnhSP.Count)</h5>
+
+                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+                    @if (Model.ListAnhSP != null && Model.ListAnhSP.Any())
+                    {
+                        foreach (var item in Model.ListAnhSP)
+                        {
+                            <div class="col gallery-item">
+                                <div class="card h-100 border shadow-sm">
+                                    <img src="~/IMG/SanPham/@item.TenFileAnh" class="card-img-top" alt="Sản phẩm">
+                                    <div class="card-body p-2">
+                                        <form action="/QLSP/SuaAnhSP/" method="post" enctype="multipart/form-data" class="input-group input-group-sm mb-2">
+                                            <input type="hidden" name="MaAnhSP" value="@item.MaAnh" />
+                                            <input type="hidden" name="MaSanPham" value="@Model.SanPham.MaSanPham" />
+                                            <input type="file" name="TenFileAnh" class="form-control form-control-sm">
+                                            <button type="submit" class="btn btn-outline-warning input-group-text">Sửa</button>
+                                        </form>
+                                        <div class="d-flex gap-2">
+                                            <a href="@Url.Action("XoaAnhSP","QLSP", new {MaAnh = item.MaAnh, MaSanPham = Model.SanPham.MaSanPham})" class="btn btn-outline-danger btn-sm flex-grow-1">
+                                                <i class="fas fa-trash"></i> Xóa
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-12 text-center py-5">
+                            <img src="https://cdn-icons-png.flaticon.com/512/4076/4076444.png" width="80" class="mb-3 opacity-50" />
+                            <p class="text-muted">Sản phẩm này chưa có hình ảnh nào.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        const input = document.getElementById('uploadImg');
+        const preview = document.getElementById('preview');
+
+        input.addEventListener('change', function () {
+            const file = this.files[0];
+            if (file) {
+                preview.src = URL.createObjectURL(file);
+                preview.classList.remove('d-none');
+            }
+        });
+    </script>
+}

@@ -1,0 +1,251 @@
+﻿@model Web_TheThao.Models.QuanLySanPhamModel
+@{
+    ViewBag.Title = "QuanLySanPham";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+   
+}
+<style>
+    :root {
+        --primary: #04152e;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f8f9fb;
+    }
+
+    h1, h2, h3, .font-headline {
+        font-family: 'Manrope', sans-serif;
+    }
+
+    .product-card {
+        transition: all 0.3s ease;
+    }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(4 21 46 / 0.1), 0 8px 10px -6px rgb(4 21 46 / 0.1);
+        }
+
+    .product-img {
+        transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-img {
+        transform: scale(1.08);
+    }
+
+    .status-dot {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+    }
+
+    .filter-label {
+        font-size: 0.75rem !important;
+        letter-spacing: 0.5px;
+    }
+
+    .form-select-sm, .form-control-sm {
+        font-size: 0.95rem !important;
+    }
+
+    .pagination-box {
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+        padding: 14px 20px;
+    }
+
+    .btn-custom {
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-size: 14px;
+        min-width: 42px;
+    }
+</style>
+
+@if (TempData["DoiTTSanPham"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show mt-5" role="alert">
+        <b>@TempData["DoiTTSanPham"]</b>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+@if (TempData["XoaSanPham"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show mt-5" role="alert">
+        <b>@TempData["XoaSanPham"]</b>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+@if (TempData["SuaSanPham"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show mt-5" role="alert">
+        <b>@TempData["SuaSanPham"]</b>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+<div class="container-fluid py-5 px-4 px-lg-5">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-5 gap-3">
+        <div>
+            <h1 class="display-6 fw-bold text-dark font-headline mb-1">Quản lý sản phẩm</h1>
+            <p class="text-muted mb-0 small">Tối ưu hóa kho hàng và danh mục thể thao của bạn.</p>
+        </div>
+        <a href="/QLSP/ThemSanPham/" class="btn btn-primary px-4 py-2 rounded-3 fw-bold d-flex align-items-center gap-2 shadow-sm">
+            <i class="bi bi-plus-circle"></i>
+            Thêm sản phẩm mới
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-5">
+        <div class="card-body p-4">
+            <form action="/Admin/QuanLySanPham/" class="row g-3 align-items-end">
+                <div class="col-lg-4 col-md-6">
+                    <label class="form-label text-uppercase text-secondary fw-bold filter-label mb-1">Danh mục</label>
+                    <select name="DanhMuc" class="form-select form-select-sm rounded-3 py-2">
+                        <option value="">Tất cả danh mục</option>
+                        @foreach (var item in Model.DanhMuc)
+                        {
+                            <option value="@item.MaDanhMuc">@item.TenDanhMuc</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <label class="form-label text-uppercase text-secondary fw-bold filter-label mb-1">Thể thao</label>
+                    <select name="TheThao" class="form-select form-select-sm rounded-3 py-2">
+                        <option value="">Tất cả thể thao</option>
+                        @foreach (var item in Model.TheThao)
+                        {
+                            <option value="@item.MaTheThao">@item.TenTheThao</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-lg-4 col-md-4">
+                    <button type="submit" class="btn btn-outline-primary w-100 rounded-3 d-flex align-items-center justify-content-center py-2">
+                        <i class="bi bi-filter"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        @foreach (var item in Model.SanPham)
+        {
+            var hethang = item.BienTheSanPhams.Where(x=>x.MaSanPham == item.MaSanPham).Sum(x=>x.SoLuongTonKho);
+            <div class="col-lg-3 col-md-6">
+                <div class="product-card card border-0 shadow-sm h-100 overflow-hidden rounded-4">
+                    <div class="position-relative">
+                        <img src="~/IMG/SanPham/@item.AnhBia"
+                             class="product-img card-img-top w-100"
+                             style="height: 280px; object-fit: cover;">
+
+                        <div class="position-absolute top-0 end-0 m-3">
+                            <span class="badge bg-white text-dark fw-bold px-3 py-2 shadow-sm">@item.DanhMuc.TenDanhMuc</span>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted small my-2">Mã:#@item.MaSanPham</span>
+                            <span class="text-muted small my-2">@item.TheThao.TenTheThao</span>
+                        </div>
+                        <h5 class="card-title fw-bold text-truncate mb-1" style="font-size: 1.1rem;">@item.TenSanPham</h5>
+                        <span class="text-muted small mb-2">
+                            @if (@item.MoTaSanPham?.Length > 80)
+                            {
+                                @(item.MoTaSanPham.Substring(0, 80) + "...")
+                            }
+                            else
+                            {
+                                @item.MoTaSanPham
+                            }
+                        </span>
+                        <p class="fs-6 fw-bold text-dark mb-2">@String.Format("{0:N0} đ", item.GiaBan)</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            @if (hethang > 0)
+                            {
+                                <div class="d-flex align-items-center gap-2 bg-success bg-opacity-10 text-success px-3 py-1 rounded-pill border border-success border-opacity-25">
+                                    <span class="status-dot bg-success"></span>
+                                    <span class="fw-bold" style="font-size: 0.75rem;">Còn hàng</span>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="d-flex align-items-center gap-2 bg-danger bg-opacity-10 text-danger px-3 py-1 rounded-pill border border-danger border-opacity-25">
+                                    <span class="status-dot bg-danger"></span>
+                                    <span class="fw-bold" style="font-size: 0.75rem;">Hết hàng</span>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="d-flex justify-content-between gap-2 mt-3">
+                            @if (item.An == 0)
+                            {
+                                <a href="@Url.Action("DoiTTSanPham","QLSP",new {MaSanPham = item.MaSanPham})" class="btn btn-sm btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-1">
+                                    Ẩn
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="@Url.Action("DoiTTSanPham","QLSP",new {MaSanPham = item.MaSanPham})" class="btn btn-sm btn-outline-success w-100 d-flex align-items-center justify-content-center gap-1">
+                                    Hiện
+                                </a>
+                            }
+                            <a href="@Url.Action("SuaSanPham","QLSP", new {MaSanPham = item.MaSanPham})" class="btn btn-sm btn-outline-warning w-100 d-flex align-items-center justify-content-center gap-1">
+                                Sửa
+                            </a>
+                            <a href="@Url.Action("ThemBienTheSanPham","QLSP", new {MaSanPham = item.MaSanPham})" class="btn btn-outline-primary w-100 d-flex align-items-center justify-content-center gap-1">Loại</a>
+                        </div>
+                        <a href="@Url.Action("AnhSP","Admin", new {MaSanPham = item.MaSanPham})" class="btn btn-outline-secondary w-100 mt-1">Ảnh sản phẩm</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="pagination-box d-flex justify-content-between align-items-center mt-2">
+        <span class="text-muted">
+            Trang @Model.SanPham.PageNumber / @Model.SanPham.PageCount
+        </span>
+
+        <div class="d-flex gap-2">
+
+            <a href="@Url.Action("QuanLySanPham", new {
+            page = Model.SanPham.PageNumber - 1,
+            BatDau = Request["BatDau"],
+            KetThuc = Request["KetThuc"]
+        })"
+               class="btn btn-outline-secondary btn-sm btn-custom @(Model.SanPham.PageNumber == 1 ? "disabled" : "")">
+                &lt;
+            </a>
+
+            @for (int i = 1; i <= Model.SanPham.PageCount; i++)
+            {
+                <a href="@Url.Action("QuanLySanPham", new {
+                page = i,
+                BatDau = Request["BatDau"],
+                KetThuc = Request["KetThuc"]
+            })"
+                   class="btn btn-sm btn-custom @(i == Model.SanPham.PageNumber ? "btn-primary" : "btn-outline-secondary")">
+                    @i
+                </a>
+            }
+
+            <a href="@Url.Action("QuanLySanPham", new {
+            page = Model.SanPham.PageNumber + 1,
+            BatDau = Request["BatDau"],
+            KetThuc = Request["KetThuc"]
+        })"
+               class="btn btn-outline-secondary btn-sm btn-custom @(Model.SanPham.PageNumber == Model.SanPham.PageCount ? "disabled" : "")">
+                &gt;
+            </a>
+
+        </div>
+    </div>
+</div>

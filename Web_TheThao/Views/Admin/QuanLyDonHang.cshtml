@@ -1,0 +1,308 @@
+﻿@model Web_TheThao.Models.QuanLyDonHangModel
+@{
+    ViewBag.Title = "QuanLyDonHang";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    body {
+        background: #f4f6fb;
+    }
+
+    .section {
+        margin-bottom: 28px;
+    }
+
+    .card-custom {
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        padding: 24px;
+    }
+
+    .stat-card {
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+        padding: 24px 20px;
+        height: 100%;
+    }
+
+    .row-item {
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+        padding: 20px;
+        margin-bottom: 16px;
+        transition: all 0.25s ease;
+    }
+
+        .row-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+    .btn-custom {
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-size: 14px;
+        min-width: 42px;
+    }
+
+    .pagination-box {
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+        padding: 14px 20px;
+    }
+
+    .status-icon {
+        font-size: 1.4rem;
+    }
+
+    @@media (max-width: 992px) {
+        .stat-card {
+            padding: 20px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .container {
+            padding: 12px;
+        }
+
+        .row.g-4 > div {
+            margin-bottom: 16px;
+        }
+
+        .pagination-box .btn {
+            padding: 10px 12px;
+            font-size: 1.1rem;
+        }
+
+        .row-item {
+            padding: 18px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .fs-2 {
+            font-size: 1.8rem !important;
+        }
+        .btn-custom {
+            padding: 10px 14px;
+        }
+    }
+</style>
+
+<div class="container py-3 py-lg-4">
+    @if (TempData["DoiTrangThai"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <b>@TempData["DoiTrangThai"]</b>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["HuyDonHangAd"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <b>@TempData["HuyDonHangAd"]</b>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="section my-5">
+        <h3 class="fw-bold mb-1">Quản lý đơn hàng</h3>
+        <small class="text-muted">Theo dõi và xử lý đơn hàng, cập nhật trạng thái và quản lý thông tin mua hàng nhanh chóng.</small>
+    </div>
+
+    <div class="row g-3 g-lg-4 section">
+        <div class="col-12 col-md-6 col-lg-6">
+            <div class="stat-card">
+                <div class="text-muted mb-2">Doanh thu</div>
+                <div class="fs-2 fw-bold text-primary">@String.Format("{0:N0} đ", Model.DoanhThu)</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-3">
+            <div class="stat-card text-center">
+                <div class="text-muted mb-2">Chờ xác nhận</div>
+                <div class="fs-2 fw-bold text-warning">@Model.ChoXacNhan</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-3">
+            <div class="stat-card text-center">
+                <div class="text-muted mb-2">Hoàn thành</div>
+                <div class="fs-2 fw-bold text-success">@Model.HoanThanh</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="pagination-box my-4">
+        <div class="d-flex flex-wrap gap-2 justify-content-start">
+            <a href="@Url.Action("QuanLyDonHang","Admin", new {TrangThai = 0})"
+               class="btn btn-outline-primary rounded-5 flex-grow-1 flex-sm-grow-0" title="Tất cả">
+                <i class="bi bi-list-ul"></i> <span class="d-none d-sm-inline ms-1">Tất cả</span>
+            </a>
+            <a href="@Url.Action("QuanLyDonHang","Admin", new {TrangThai = 1})"
+               class="btn btn-outline-warning rounded-5 flex-grow-1 flex-sm-grow-0" title="Chờ xác nhận">
+                <i class="bi bi-hourglass-split"></i> <span class="d-none d-sm-inline ms-1">Chờ</span>
+            </a>
+            <a href="@Url.Action("QuanLyDonHang","Admin", new {TrangThai = 2})"
+               class="btn btn-outline-primary rounded-5 flex-grow-1 flex-sm-grow-0" title="Đang giao">
+                <i class="bi bi-truck"></i> <span class="d-none d-sm-inline ms-1">Đang giao</span>
+            </a>
+            <a href="@Url.Action("QuanLyDonHang","Admin", new {TrangThai = 3})"
+               class="btn btn-outline-success rounded-5 flex-grow-1 flex-sm-grow-0" title="Hoàn thành">
+                <i class="bi bi-check-circle"></i> <span class="d-none d-sm-inline ms-1">Hoàn thành</span>
+            </a>
+            <a href="@Url.Action("QuanLyDonHang","Admin", new {TrangThai = 4})"
+               class="btn btn-outline-danger rounded-5 flex-grow-1 flex-sm-grow-0" title="Đã hủy">
+                <i class="bi bi-x-circle"></i> <span class="d-none d-sm-inline ms-1">Đã hủy</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="card-custom section">
+
+        <div class="row table-header fw-semibold text-center d-none d-lg-flex">
+            <div class="col-lg-1">MÃ ĐƠN</div>
+            <div class="col-lg-2">NGÀY ĐẶT</div>
+            <div class="col-lg-2">KHÁCH HÀNG</div>
+            <div class="col-lg-2">TỔNG TIỀN</div>
+            <div class="col-lg-1">THANH TOÁN</div>
+            <div class="col-lg-1">TRẠNG THÁI</div>
+            <div class="col-lg-3">HÀNH ĐỘNG</div>
+        </div>
+
+        @foreach (var item in Model.DonHangs)
+        {
+            <div class="row-item">
+                <div class="row align-items-center gy-3">
+
+                    <div class="col-6 col-lg-1">
+                        <div class="fw-bold text-dark">#@item.MaDonHang</div>
+                        <small class="text-muted d-lg-none">Mã đơn</small>
+                    </div>
+
+                    <div class="col-6 col-lg-2">
+                        <div>@(item.NgayDatHang?.ToString("dd-MM-yyyy") ?? "")</div>
+                        <small class="text-muted d-lg-none">Ngày đặt</small>
+                    </div>
+
+                    <div class="col-12 col-lg-2">
+                        <div class="fw-semibold">@item.TaiKhoan.TenNguoiDung</div>
+                        <small class="text-muted d-lg-none">Khách hàng</small>
+                    </div>
+
+                    <div class="col-6 col-lg-2">
+                        <div class="fw-bold text-primary">@String.Format("{0:N0} đ", item.TongTien)</div>
+                        <small class="text-muted d-lg-none">Tổng tiền</small>
+                    </div>
+
+                    <div class="col-6 col-lg-1 text-center">
+                        @if (item.PhuongThucThanhToan == 1)
+                        {
+                            <i class="bi bi-cash text-success status-icon" title="Tiền mặt"></i>
+                        }
+                        else
+                        {
+                            <i class="bi bi-credit-card text-primary status-icon" title="PayPal / Thẻ"></i>
+                        }
+                        <small class="text-muted d-lg-none mt-1 d-block">Thanh toán</small>
+                    </div>
+
+                    <div class="col-6 col-lg-1 text-center">
+                        @switch (item.TrangThaiDonHang)
+                        {
+                            case 1:
+                                <i class="bi bi-hourglass-split text-warning status-icon" title="Chờ xác nhận"></i>
+                                break;
+                            case 2:
+                                <i class="bi bi-truck text-primary status-icon" title="Đang giao hàng"></i>
+                                break;
+                            case 3:
+                                <i class="bi bi-check-circle-fill text-success status-icon" title="Hoàn thành"></i>
+                                break;
+                            case 4:
+                                <i class="bi bi-x-circle-fill text-danger status-icon" title="Đơn hàng bị hủy"></i>
+                                break;
+                        }
+                        <small class="text-muted d-lg-none mt-1 d-block">Trạng thái</small>
+                    </div>
+
+                    <div class="col-12 col-lg-3">
+                        <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-end">
+                            @switch (item.TrangThaiDonHang)
+                            {
+                                case 1:
+                                    <a href="@Url.Action("DoiTrangThai","Order", new {MaDonHang = item.MaDonHang})"
+                                       class="btn btn-sm btn-outline-success btn-custom" title="Xác nhận">
+                                        <i class="bi bi-check"></i>
+                                    </a>
+                                    <a href="@Url.Action("HuyDonHangAd","Order", new {MaDonHang = item.MaDonHang})"
+                                       class="btn btn-sm btn-outline-danger btn-custom" title="Hủy đơn">
+                                        <i class="bi bi-x"></i>
+                                    </a>
+                                    <a href="@Url.Action("ChiTietDH","Order", new {id = item.MaDonHang})" class="btn btn-sm btn-custom btn-outline-warning">
+                                        <i class="bi bi-list"></i>
+                                    </a>
+                                    break;
+
+                                default:
+                                    <button class="btn btn-sm btn-success btn-custom" disabled title="Đã xử lý">
+                                        <i class="bi bi-check"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-danger btn-custom" disabled title="Không thể hủy">
+                                        <i class="bi bi-x"></i>
+                                    </button>
+                                    <a href="@Url.Action("ChiTietDH","Order", new {id = item.MaDonHang})" class="btn btn-sm btn-custom btn-outline-warning">
+                                        <i class="bi bi-list"></i>
+                                    </a>
+                                    break;
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="pagination-box d-flex justify-content-between align-items-center mt-2">
+        <span class="text-muted">
+            Trang @Model.DonHangs.PageNumber / @Model.DonHangs.PageCount
+        </span>
+
+        <div class="d-flex gap-2">
+
+            <a href="@Url.Action("QuanLyDonHang", new {
+                page = Model.DonHangs.PageNumber - 1,
+                BatDau = Request["BatDau"],
+                KetThuc = Request["KetThuc"]
+            })"
+               class="btn btn-outline-secondary btn-sm btn-custom @(Model.DonHangs.PageNumber == 1 ? "disabled" : "")">
+                &lt;
+            </a>
+
+            @for (int i = 1; i <= Model.DonHangs.PageCount; i++)
+            {
+                <a href="@Url.Action("QuanLyDonHang", new {
+                    page = i,
+                    BatDau = Request["BatDau"],
+                    KetThuc = Request["KetThuc"]
+                })"
+                   class="btn btn-sm btn-custom @(i == Model.DonHangs.PageNumber ? "btn-primary" : "btn-outline-secondary")">
+                    @i
+                </a>
+            }
+
+            <a href="@Url.Action("QuanLyDonHang", new {
+                page = Model.DonHangs.PageNumber + 1,
+                BatDau = Request["BatDau"],
+                KetThuc = Request["KetThuc"]
+            })"
+               class="btn btn-outline-secondary btn-sm btn-custom @(Model.DonHangs.PageNumber == Model.DonHangs.PageCount ? "disabled" : "")">
+                &gt;
+            </a>
+
+        </div>
+    </div>
+</div>

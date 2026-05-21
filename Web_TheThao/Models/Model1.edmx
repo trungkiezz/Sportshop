@@ -1,0 +1,1267 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="SportModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AnhSanPham">
+          <Key>
+            <PropertyRef Name="MaAnh" />
+          </Key>
+          <Property Name="MaAnh" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MaSanPham" Type="int" />
+          <Property Name="TenFileAnh" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Banner">
+          <Key>
+            <PropertyRef Name="MaBanner" />
+          </Key>
+          <Property Name="MaBanner" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenAnhBanner" Type="nvarchar" MaxLength="255" />
+          <Property Name="An" Type="int" />
+        </EntityType>
+        <EntityType Name="BienTheSanPham">
+          <Key>
+            <PropertyRef Name="MaBienThe" />
+          </Key>
+          <Property Name="MaBienThe" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MaSanPham" Type="int" />
+          <Property Name="MaMau" Type="int" />
+          <Property Name="MaSize" Type="int" />
+          <Property Name="SoLuongTonKho" Type="int" />
+          <Property Name="An" Type="int" />
+        </EntityType>
+        <EntityType Name="ChiTietDonHang">
+          <Key>
+            <PropertyRef Name="MaDonHang" />
+            <PropertyRef Name="MaBienThe" />
+          </Key>
+          <Property Name="MaDonHang" Type="int" Nullable="false" />
+          <Property Name="MaBienThe" Type="int" Nullable="false" />
+          <Property Name="SoLuong" Type="int" />
+          <Property Name="DonGiaTaiThoiDiemMua" Type="decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="DanhGia">
+          <Key>
+            <PropertyRef Name="MaDanhGia" />
+          </Key>
+          <Property Name="MaDanhGia" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SoDiem" Type="int" />
+          <Property Name="NoiDungDanhGia" Type="nvarchar(max)" />
+          <Property Name="NgayDanhGia" Type="date" />
+          <Property Name="MaTaiKhoan" Type="int" />
+          <Property Name="MaSanPham" Type="int" />
+          <Property Name="An" Type="int" />
+          <Property Name="MaDonHang" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DanhMuc">
+          <Key>
+            <PropertyRef Name="MaDanhMuc" />
+          </Key>
+          <Property Name="MaDanhMuc" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenDanhMuc" Type="nvarchar" MaxLength="100" />
+          <Property Name="MoTa" Type="nvarchar(max)" />
+          <Property Name="AnhDanhMuc" Type="nvarchar" MaxLength="255" />
+          <Property Name="An" Type="int" />
+        </EntityType>
+        <EntityType Name="DonHang">
+          <Key>
+            <PropertyRef Name="MaDonHang" />
+          </Key>
+          <Property Name="MaDonHang" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MaTaiKhoan" Type="int" />
+          <Property Name="DiaChiGiaoHang" Type="nvarchar(max)" />
+          <Property Name="TenNguoiNhan" Type="nvarchar" MaxLength="100" />
+          <Property Name="SoDienThoaiNhan" Type="varchar" MaxLength="15" />
+          <Property Name="TongTien" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="NgayDatHang" Type="datetime" />
+          <Property Name="PhuongThucThanhToan" Type="int" />
+          <Property Name="TrangThaiDonHang" Type="int" />
+        </EntityType>
+        <EntityType Name="GioHang">
+          <Key>
+            <PropertyRef Name="MaGioHang" />
+          </Key>
+          <Property Name="MaGioHang" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MaTaiKhoan" Type="int" />
+          <Property Name="MaBienThe" Type="int" />
+          <Property Name="SoLuong" Type="int" />
+        </EntityType>
+        <EntityType Name="GioiTinh">
+          <Key>
+            <PropertyRef Name="MaGioiTinh" />
+          </Key>
+          <Property Name="MaGioiTinh" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenGioiTinh" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="MauSac">
+          <Key>
+            <PropertyRef Name="MaMau" />
+          </Key>
+          <Property Name="MaMau" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenMau" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Sale">
+          <Key>
+            <PropertyRef Name="MaSale" />
+          </Key>
+          <Property Name="MaSale" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenChuongTrinh" Type="nvarchar" MaxLength="100" />
+          <Property Name="GiaTriGiamPhanTram" Type="int" />
+          <Property Name="NgayBatDau" Type="date" />
+          <Property Name="NgayKetThuc" Type="date" />
+        </EntityType>
+        <EntityType Name="SanPham">
+          <Key>
+            <PropertyRef Name="MaSanPham" />
+          </Key>
+          <Property Name="MaSanPham" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenSanPham" Type="nvarchar" MaxLength="200" />
+          <Property Name="MoTaSanPham" Type="nvarchar(max)" />
+          <Property Name="GiaBan" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="AnhBia" Type="nvarchar" MaxLength="255" />
+          <Property Name="MaDanhMuc" Type="int" />
+          <Property Name="MaGioiTinh" Type="int" />
+          <Property Name="MaTheThao" Type="int" />
+          <Property Name="An" Type="int" />
+          <Property Name="LuotBan" Type="int" />
+        </EntityType>
+        <EntityType Name="SanPham_Sale">
+          <Key>
+            <PropertyRef Name="MaSanPhamSale" />
+          </Key>
+          <Property Name="MaSanPhamSale" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MaSale" Type="int" />
+          <Property Name="MaSanPham" Type="int" />
+          <Property Name="MaDanhMuc" Type="int" />
+          <Property Name="MaTheThao" Type="int" />
+          <Property Name="MaGioiTinh" Type="int" />
+        </EntityType>
+        <EntityType Name="Size">
+          <Key>
+            <PropertyRef Name="MaSize" />
+          </Key>
+          <Property Name="MaSize" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenSize" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TaiKhoan">
+          <Key>
+            <PropertyRef Name="MaTaiKhoan" />
+          </Key>
+          <Property Name="MaTaiKhoan" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenNguoiDung" Type="nvarchar" MaxLength="100" />
+          <Property Name="Email" Type="varchar" MaxLength="100" />
+          <Property Name="MatKhau" Type="varchar" MaxLength="255" />
+          <Property Name="DiaChi" Type="nvarchar(max)" />
+          <Property Name="SoDienThoai" Type="varchar" MaxLength="15" />
+          <Property Name="NgaySinh" Type="date" />
+          <Property Name="LoaiTaiKhoan" Type="int" />
+          <Property Name="AnhDaiDien" Type="nvarchar" MaxLength="255" />
+          <Property Name="An" Type="int" />
+        </EntityType>
+        <EntityType Name="TheThao">
+          <Key>
+            <PropertyRef Name="MaTheThao" />
+          </Key>
+          <Property Name="MaTheThao" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenTheThao" Type="nvarchar" MaxLength="100" />
+          <Property Name="AnhTheThao" Type="nvarchar" MaxLength="255" />
+          <Property Name="An" Type="int" />
+          <Property Name="NoiBat" Type="int" />
+        </EntityType>
+        <Association Name="FK__AnhSanPha__MaSan__693CA210">
+          <End Role="SanPham" Type="Self.SanPham" Multiplicity="0..1" />
+          <End Role="AnhSanPham" Type="Self.AnhSanPham" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SanPham">
+              <PropertyRef Name="MaSanPham" />
+            </Principal>
+            <Dependent Role="AnhSanPham">
+              <PropertyRef Name="MaSanPham" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__BienTheSa__MaMau__6B24EA82">
+          <End Role="MauSac" Type="Self.MauSac" Multiplicity="0..1" />
+          <End Role="BienTheSanPham" Type="Self.BienTheSanPham" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MauSac">
+              <PropertyRef Name="MaMau" />
+            </Principal>
+            <Dependent Role="BienTheSanPham">
+              <PropertyRef Name="MaMau" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__BienTheSa__MaSan__6A30C649">
+          <End Role="SanPham" Type="Self.SanPham" Multiplicity="0..1" />
+          <End Role="BienTheSanPham" Type="Self.BienTheSanPham" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SanPham">
+              <PropertyRef Name="MaSanPham" />
+            </Principal>
+            <Dependent Role="BienTheSanPham">
+              <PropertyRef Name="MaSanPham" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__BienTheSa__MaSiz__6C190EBB">
+          <End Role="Size" Type="Self.Size" Multiplicity="0..1" />
+          <End Role="BienTheSanPham" Type="Self.BienTheSanPham" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Size">
+              <PropertyRef Name="MaSize" />
+            </Principal>
+            <Dependent Role="BienTheSanPham">
+              <PropertyRef Name="MaSize" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ChiTietDo__MaBie__6E01572D">
+          <End Role="BienTheSanPham" Type="Self.BienTheSanPham" Multiplicity="1" />
+          <End Role="ChiTietDonHang" Type="Self.ChiTietDonHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BienTheSanPham">
+              <PropertyRef Name="MaBienThe" />
+            </Principal>
+            <Dependent Role="ChiTietDonHang">
+              <PropertyRef Name="MaBienThe" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ChiTietDo__MaDon__6D0D32F4">
+          <End Role="DonHang" Type="Self.DonHang" Multiplicity="1" />
+          <End Role="ChiTietDonHang" Type="Self.ChiTietDonHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DonHang">
+              <PropertyRef Name="MaDonHang" />
+            </Principal>
+            <Dependent Role="ChiTietDonHang">
+              <PropertyRef Name="MaDonHang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DanhGia__MaSanPh__6FE99F9F">
+          <End Role="SanPham" Type="Self.SanPham" Multiplicity="0..1" />
+          <End Role="DanhGia" Type="Self.DanhGia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SanPham">
+              <PropertyRef Name="MaSanPham" />
+            </Principal>
+            <Dependent Role="DanhGia">
+              <PropertyRef Name="MaSanPham" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DanhGia__MaTaiKh__6EF57B66">
+          <End Role="TaiKhoan" Type="Self.TaiKhoan" Multiplicity="0..1" />
+          <End Role="DanhGia" Type="Self.DanhGia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TaiKhoan">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Principal>
+            <Dependent Role="DanhGia">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DonHang__MaTaiKh__71D1E811">
+          <End Role="TaiKhoan" Type="Self.TaiKhoan" Multiplicity="0..1" />
+          <End Role="DonHang" Type="Self.DonHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TaiKhoan">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Principal>
+            <Dependent Role="DonHang">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__GioHang__MaBienT__73BA3083">
+          <End Role="BienTheSanPham" Type="Self.BienTheSanPham" Multiplicity="0..1" />
+          <End Role="GioHang" Type="Self.GioHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BienTheSanPham">
+              <PropertyRef Name="MaBienThe" />
+            </Principal>
+            <Dependent Role="GioHang">
+              <PropertyRef Name="MaBienThe" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__GioHang__MaTaiKh__72C60C4A">
+          <End Role="TaiKhoan" Type="Self.TaiKhoan" Multiplicity="0..1" />
+          <End Role="GioHang" Type="Self.GioHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TaiKhoan">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Principal>
+            <Dependent Role="GioHang">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SanPham__MaDanhM__74AE54BC">
+          <End Role="DanhMuc" Type="Self.DanhMuc" Multiplicity="0..1" />
+          <End Role="SanPham" Type="Self.SanPham" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DanhMuc">
+              <PropertyRef Name="MaDanhMuc" />
+            </Principal>
+            <Dependent Role="SanPham">
+              <PropertyRef Name="MaDanhMuc" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SanPham__MaGioiT__75A278F5">
+          <End Role="GioiTinh" Type="Self.GioiTinh" Multiplicity="0..1" />
+          <End Role="SanPham" Type="Self.SanPham" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GioiTinh">
+              <PropertyRef Name="MaGioiTinh" />
+            </Principal>
+            <Dependent Role="SanPham">
+              <PropertyRef Name="MaGioiTinh" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SanPham__MaTheTh__76969D2E">
+          <End Role="TheThao" Type="Self.TheThao" Multiplicity="0..1" />
+          <End Role="SanPham" Type="Self.SanPham" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TheThao">
+              <PropertyRef Name="MaTheThao" />
+            </Principal>
+            <Dependent Role="SanPham">
+              <PropertyRef Name="MaTheThao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SanPham_S__MaDan__797309D9">
+          <End Role="DanhMuc" Type="Self.DanhMuc" Multiplicity="0..1" />
+          <End Role="SanPham_Sale" Type="Self.SanPham_Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DanhMuc">
+              <PropertyRef Name="MaDanhMuc" />
+            </Principal>
+            <Dependent Role="SanPham_Sale">
+              <PropertyRef Name="MaDanhMuc" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SanPham_S__MaSal__778AC167">
+          <End Role="Sale" Type="Self.Sale" Multiplicity="0..1" />
+          <End Role="SanPham_Sale" Type="Self.SanPham_Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sale">
+              <PropertyRef Name="MaSale" />
+            </Principal>
+            <Dependent Role="SanPham_Sale">
+              <PropertyRef Name="MaSale" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SanPham_S__MaSan__787EE5A0">
+          <End Role="SanPham" Type="Self.SanPham" Multiplicity="0..1" />
+          <End Role="SanPham_Sale" Type="Self.SanPham_Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SanPham">
+              <PropertyRef Name="MaSanPham" />
+            </Principal>
+            <Dependent Role="SanPham_Sale">
+              <PropertyRef Name="MaSanPham" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SanPham_S__MaThe__7A672E12">
+          <End Role="TheThao" Type="Self.TheThao" Multiplicity="0..1" />
+          <End Role="SanPham_Sale" Type="Self.SanPham_Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TheThao">
+              <PropertyRef Name="MaTheThao" />
+            </Principal>
+            <Dependent Role="SanPham_Sale">
+              <PropertyRef Name="MaTheThao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DanhGia_DonHang">
+          <End Role="DonHang" Type="Self.DonHang" Multiplicity="1" />
+          <End Role="DanhGia" Type="Self.DanhGia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DonHang">
+              <PropertyRef Name="MaDonHang" />
+            </Principal>
+            <Dependent Role="DanhGia">
+              <PropertyRef Name="MaDonHang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SanPhamSale_GioiTinh">
+          <End Role="GioiTinh" Type="Self.GioiTinh" Multiplicity="0..1" />
+          <End Role="SanPham_Sale" Type="Self.SanPham_Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GioiTinh">
+              <PropertyRef Name="MaGioiTinh" />
+            </Principal>
+            <Dependent Role="SanPham_Sale">
+              <PropertyRef Name="MaGioiTinh" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="SportModelStoreContainer">
+          <EntitySet Name="AnhSanPham" EntityType="Self.AnhSanPham" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Banner" EntityType="Self.Banner" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BienTheSanPham" EntityType="Self.BienTheSanPham" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ChiTietDonHang" EntityType="Self.ChiTietDonHang" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DanhGia" EntityType="Self.DanhGia" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DanhMuc" EntityType="Self.DanhMuc" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DonHang" EntityType="Self.DonHang" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GioHang" EntityType="Self.GioHang" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GioiTinh" EntityType="Self.GioiTinh" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MauSac" EntityType="Self.MauSac" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Sale" EntityType="Self.Sale" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SanPham" EntityType="Self.SanPham" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SanPham_Sale" EntityType="Self.SanPham_Sale" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Size" EntityType="Self.Size" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TaiKhoan" EntityType="Self.TaiKhoan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TheThao" EntityType="Self.TheThao" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__AnhSanPha__MaSan__693CA210" Association="Self.FK__AnhSanPha__MaSan__693CA210">
+            <End Role="SanPham" EntitySet="SanPham" />
+            <End Role="AnhSanPham" EntitySet="AnhSanPham" />
+          </AssociationSet>
+          <AssociationSet Name="FK__BienTheSa__MaMau__6B24EA82" Association="Self.FK__BienTheSa__MaMau__6B24EA82">
+            <End Role="MauSac" EntitySet="MauSac" />
+            <End Role="BienTheSanPham" EntitySet="BienTheSanPham" />
+          </AssociationSet>
+          <AssociationSet Name="FK__BienTheSa__MaSan__6A30C649" Association="Self.FK__BienTheSa__MaSan__6A30C649">
+            <End Role="SanPham" EntitySet="SanPham" />
+            <End Role="BienTheSanPham" EntitySet="BienTheSanPham" />
+          </AssociationSet>
+          <AssociationSet Name="FK__BienTheSa__MaSiz__6C190EBB" Association="Self.FK__BienTheSa__MaSiz__6C190EBB">
+            <End Role="Size" EntitySet="Size" />
+            <End Role="BienTheSanPham" EntitySet="BienTheSanPham" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ChiTietDo__MaBie__6E01572D" Association="Self.FK__ChiTietDo__MaBie__6E01572D">
+            <End Role="BienTheSanPham" EntitySet="BienTheSanPham" />
+            <End Role="ChiTietDonHang" EntitySet="ChiTietDonHang" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ChiTietDo__MaDon__6D0D32F4" Association="Self.FK__ChiTietDo__MaDon__6D0D32F4">
+            <End Role="DonHang" EntitySet="DonHang" />
+            <End Role="ChiTietDonHang" EntitySet="ChiTietDonHang" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DanhGia__MaSanPh__6FE99F9F" Association="Self.FK__DanhGia__MaSanPh__6FE99F9F">
+            <End Role="SanPham" EntitySet="SanPham" />
+            <End Role="DanhGia" EntitySet="DanhGia" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DanhGia__MaTaiKh__6EF57B66" Association="Self.FK__DanhGia__MaTaiKh__6EF57B66">
+            <End Role="TaiKhoan" EntitySet="TaiKhoan" />
+            <End Role="DanhGia" EntitySet="DanhGia" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DonHang__MaTaiKh__71D1E811" Association="Self.FK__DonHang__MaTaiKh__71D1E811">
+            <End Role="TaiKhoan" EntitySet="TaiKhoan" />
+            <End Role="DonHang" EntitySet="DonHang" />
+          </AssociationSet>
+          <AssociationSet Name="FK__GioHang__MaBienT__73BA3083" Association="Self.FK__GioHang__MaBienT__73BA3083">
+            <End Role="BienTheSanPham" EntitySet="BienTheSanPham" />
+            <End Role="GioHang" EntitySet="GioHang" />
+          </AssociationSet>
+          <AssociationSet Name="FK__GioHang__MaTaiKh__72C60C4A" Association="Self.FK__GioHang__MaTaiKh__72C60C4A">
+            <End Role="TaiKhoan" EntitySet="TaiKhoan" />
+            <End Role="GioHang" EntitySet="GioHang" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SanPham__MaDanhM__74AE54BC" Association="Self.FK__SanPham__MaDanhM__74AE54BC">
+            <End Role="DanhMuc" EntitySet="DanhMuc" />
+            <End Role="SanPham" EntitySet="SanPham" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SanPham__MaGioiT__75A278F5" Association="Self.FK__SanPham__MaGioiT__75A278F5">
+            <End Role="GioiTinh" EntitySet="GioiTinh" />
+            <End Role="SanPham" EntitySet="SanPham" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SanPham__MaTheTh__76969D2E" Association="Self.FK__SanPham__MaTheTh__76969D2E">
+            <End Role="TheThao" EntitySet="TheThao" />
+            <End Role="SanPham" EntitySet="SanPham" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SanPham_S__MaDan__797309D9" Association="Self.FK__SanPham_S__MaDan__797309D9">
+            <End Role="DanhMuc" EntitySet="DanhMuc" />
+            <End Role="SanPham_Sale" EntitySet="SanPham_Sale" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SanPham_S__MaSal__778AC167" Association="Self.FK__SanPham_S__MaSal__778AC167">
+            <End Role="Sale" EntitySet="Sale" />
+            <End Role="SanPham_Sale" EntitySet="SanPham_Sale" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SanPham_S__MaSan__787EE5A0" Association="Self.FK__SanPham_S__MaSan__787EE5A0">
+            <End Role="SanPham" EntitySet="SanPham" />
+            <End Role="SanPham_Sale" EntitySet="SanPham_Sale" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SanPham_S__MaThe__7A672E12" Association="Self.FK__SanPham_S__MaThe__7A672E12">
+            <End Role="TheThao" EntitySet="TheThao" />
+            <End Role="SanPham_Sale" EntitySet="SanPham_Sale" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DanhGia_DonHang" Association="Self.FK_DanhGia_DonHang">
+            <End Role="DonHang" EntitySet="DonHang" />
+            <End Role="DanhGia" EntitySet="DanhGia" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SanPhamSale_GioiTinh" Association="Self.FK_SanPhamSale_GioiTinh">
+            <End Role="GioiTinh" EntitySet="GioiTinh" />
+            <End Role="SanPham_Sale" EntitySet="SanPham_Sale" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="SportModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Banner">
+          <Key>
+            <PropertyRef Name="MaBanner" />
+          </Key>
+          <Property Name="MaBanner" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenAnhBanner" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="An" Type="Int32" />
+        </EntityType>
+        <EntityType Name="BienTheSanPham">
+          <Key>
+            <PropertyRef Name="MaBienThe" />
+          </Key>
+          <Property Name="MaBienThe" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaSanPham" Type="Int32" />
+          <Property Name="MaMau" Type="Int32" />
+          <Property Name="MaSize" Type="Int32" />
+          <Property Name="SoLuongTonKho" Type="Int32" />
+          <NavigationProperty Name="MauSac" Relationship="Self.FK__BienTheSa__MaMau__5EBF139D" FromRole="BienTheSanPham" ToRole="MauSac" />
+          <NavigationProperty Name="SanPham" Relationship="Self.FK__BienTheSa__MaSan__5DCAEF64" FromRole="BienTheSanPham" ToRole="SanPham" />
+          <NavigationProperty Name="Size" Relationship="Self.FK__BienTheSa__MaSiz__5FB337D6" FromRole="BienTheSanPham" ToRole="Size" />
+          <NavigationProperty Name="ChiTietDonHangs" Relationship="Self.FK__ChiTietDo__MaBie__6B24EA82" FromRole="BienTheSanPham" ToRole="ChiTietDonHang" />
+          <NavigationProperty Name="GioHangs" Relationship="Self.FK__GioHang__MaBienT__6383C8BA" FromRole="BienTheSanPham" ToRole="GioHang" />
+          <Property Name="An" Type="Int32" />
+        </EntityType>
+        <EntityType Name="ChiTietDonHang">
+          <Key>
+            <PropertyRef Name="MaDonHang" />
+            <PropertyRef Name="MaBienThe" />
+          </Key>
+          <Property Name="MaDonHang" Type="Int32" Nullable="false" />
+          <Property Name="MaBienThe" Type="Int32" Nullable="false" />
+          <Property Name="SoLuong" Type="Int32" />
+          <Property Name="DonGiaTaiThoiDiemMua" Type="Decimal" Precision="18" Scale="2" />
+          <NavigationProperty Name="BienTheSanPham" Relationship="Self.FK__ChiTietDo__MaBie__6B24EA82" FromRole="ChiTietDonHang" ToRole="BienTheSanPham" />
+          <NavigationProperty Name="DonHang" Relationship="Self.FK__ChiTietDo__MaDon__6A30C649" FromRole="ChiTietDonHang" ToRole="DonHang" />
+        </EntityType>
+        <EntityType Name="DanhGia">
+          <Key>
+            <PropertyRef Name="MaDanhGia" />
+          </Key>
+          <Property Name="MaDanhGia" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SoDiem" Type="Int32" />
+          <Property Name="NoiDungDanhGia" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="NgayDanhGia" Type="DateTime" Precision="0" />
+          <Property Name="MaTaiKhoan" Type="Int32" />
+          <Property Name="MaSanPham" Type="Int32" />
+          <Property Name="An" Type="Int32" />
+          <NavigationProperty Name="SanPham" Relationship="Self.FK__DanhGia__MaSanPh__778AC167" FromRole="DanhGia" ToRole="SanPham" />
+          <NavigationProperty Name="TaiKhoan" Relationship="Self.FK__DanhGia__MaTaiKh__76969D2E" FromRole="DanhGia" ToRole="TaiKhoan" />
+          <Property Name="MaDonHang" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="DonHang" Relationship="SportModel.FK_DanhGia_DonHang" FromRole="DanhGia" ToRole="DonHang" />
+        </EntityType>
+        <EntityType Name="DanhMuc">
+          <Key>
+            <PropertyRef Name="MaDanhMuc" />
+          </Key>
+          <Property Name="MaDanhMuc" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenDanhMuc" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MoTa" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="AnhDanhMuc" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="An" Type="Int32" />
+          <NavigationProperty Name="SanPhams" Relationship="Self.FK__SanPham__MaDanhM__5629CD9C" FromRole="DanhMuc" ToRole="SanPham" />
+          <NavigationProperty Name="SanPham_Sale" Relationship="SportModel.FK__SanPham_S__MaDan__2FCF1A8A" FromRole="DanhMuc" ToRole="SanPham_Sale" />
+        </EntityType>
+        <EntityType Name="DonHang">
+          <Key>
+            <PropertyRef Name="MaDonHang" />
+          </Key>
+          <Property Name="MaDonHang" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaTaiKhoan" Type="Int32" />
+          <Property Name="DiaChiGiaoHang" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="TenNguoiNhan" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SoDienThoaiNhan" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="TongTien" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="NgayDatHang" Type="DateTime" Precision="3" />
+          <Property Name="PhuongThucThanhToan" Type="Int32" />
+          <Property Name="TrangThaiDonHang" Type="Int32" />
+          <NavigationProperty Name="ChiTietDonHangs" Relationship="Self.FK__ChiTietDo__MaDon__6A30C649" FromRole="DonHang" ToRole="ChiTietDonHang" />
+          <NavigationProperty Name="TaiKhoan" Relationship="Self.FK__DonHang__MaTaiKh__66603565" FromRole="DonHang" ToRole="TaiKhoan" />
+          <NavigationProperty Name="DanhGias" Relationship="SportModel.FK_DanhGia_DonHang" FromRole="DonHang" ToRole="DanhGia" />
+        </EntityType>
+        <EntityType Name="GioHang">
+          <Key>
+            <PropertyRef Name="MaGioHang" />
+          </Key>
+          <Property Name="MaGioHang" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaTaiKhoan" Type="Int32" />
+          <Property Name="MaBienThe" Type="Int32" />
+          <Property Name="SoLuong" Type="Int32" />
+          <NavigationProperty Name="BienTheSanPham" Relationship="Self.FK__GioHang__MaBienT__6383C8BA" FromRole="GioHang" ToRole="BienTheSanPham" />
+          <NavigationProperty Name="TaiKhoan" Relationship="Self.FK__GioHang__MaTaiKh__628FA481" FromRole="GioHang" ToRole="TaiKhoan" />
+        </EntityType>
+        <EntityType Name="GioiTinh">
+          <Key>
+            <PropertyRef Name="MaGioiTinh" />
+          </Key>
+          <Property Name="MaGioiTinh" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenGioiTinh" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="SanPhams" Relationship="Self.FK__SanPham__MaGioiT__571DF1D5" FromRole="GioiTinh" ToRole="SanPham" />
+          <NavigationProperty Name="SanPham_Sale" Relationship="SportModel.FK_SanPhamSale_GioiTinh" FromRole="GioiTinh" ToRole="SanPham_Sale" />
+        </EntityType>
+        <EntityType Name="MauSac">
+          <Key>
+            <PropertyRef Name="MaMau" />
+          </Key>
+          <Property Name="MaMau" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenMau" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BienTheSanPhams" Relationship="Self.FK__BienTheSa__MaMau__5EBF139D" FromRole="MauSac" ToRole="BienTheSanPham" />
+        </EntityType>
+        <EntityType Name="SanPham">
+          <Key>
+            <PropertyRef Name="MaSanPham" />
+          </Key>
+          <Property Name="MaSanPham" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenSanPham" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="MoTaSanPham" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="GiaBan" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="AnhBia" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="MaDanhMuc" Type="Int32" />
+          <Property Name="MaGioiTinh" Type="Int32" />
+          <Property Name="MaTheThao" Type="Int32" />
+          <Property Name="An" Type="Int32" />
+          <NavigationProperty Name="BienTheSanPhams" Relationship="Self.FK__BienTheSa__MaSan__5DCAEF64" FromRole="SanPham" ToRole="BienTheSanPham" />
+          <NavigationProperty Name="DanhGias" Relationship="Self.FK__DanhGia__MaSanPh__778AC167" FromRole="SanPham" ToRole="DanhGia" />
+          <NavigationProperty Name="DanhMuc" Relationship="Self.FK__SanPham__MaDanhM__5629CD9C" FromRole="SanPham" ToRole="DanhMuc" />
+          <NavigationProperty Name="GioiTinh" Relationship="Self.FK__SanPham__MaGioiT__571DF1D5" FromRole="SanPham" ToRole="GioiTinh" />
+          <NavigationProperty Name="TheThao" Relationship="Self.FK__SanPham__MaTheTh__5812160E" FromRole="SanPham" ToRole="TheThao" />
+          <NavigationProperty Name="AnhSanPhams" Relationship="SportModel.FK__AnhSanPha__MaSan__29221CFB" FromRole="SanPham" ToRole="AnhSanPham" />
+          <NavigationProperty Name="SanPham_Sale" Relationship="SportModel.FK__SanPham_S__MaSan__2EDAF651" FromRole="SanPham" ToRole="SanPham_Sale" />
+          <Property Name="LuotBan" Type="Int32" />
+        </EntityType>
+        <EntityType Name="Size">
+          <Key>
+            <PropertyRef Name="MaSize" />
+          </Key>
+          <Property Name="MaSize" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenSize" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BienTheSanPhams" Relationship="Self.FK__BienTheSa__MaSiz__5FB337D6" FromRole="Size" ToRole="BienTheSanPham" />
+        </EntityType>
+        <EntityType Name="TaiKhoan">
+          <Key>
+            <PropertyRef Name="MaTaiKhoan" />
+          </Key>
+          <Property Name="MaTaiKhoan" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenNguoiDung" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="MatKhau" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="DiaChi" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="SoDienThoai" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="NgaySinh" Type="DateTime" Precision="0" />
+          <Property Name="LoaiTaiKhoan" Type="Int32" />
+          <Property Name="AnhDaiDien" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="An" Type="Int32" />
+          <NavigationProperty Name="DanhGias" Relationship="Self.FK__DanhGia__MaTaiKh__76969D2E" FromRole="TaiKhoan" ToRole="DanhGia" />
+          <NavigationProperty Name="DonHangs" Relationship="Self.FK__DonHang__MaTaiKh__66603565" FromRole="TaiKhoan" ToRole="DonHang" />
+          <NavigationProperty Name="GioHangs" Relationship="Self.FK__GioHang__MaTaiKh__628FA481" FromRole="TaiKhoan" ToRole="GioHang" />
+        </EntityType>
+        <EntityType Name="TheThao">
+          <Key>
+            <PropertyRef Name="MaTheThao" />
+          </Key>
+          <Property Name="MaTheThao" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenTheThao" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="AnhTheThao" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="An" Type="Int32" />
+          <NavigationProperty Name="SanPhams" Relationship="Self.FK__SanPham__MaTheTh__5812160E" FromRole="TheThao" ToRole="SanPham" />
+          <Property Name="NoiBat" Type="Int32" />
+          <NavigationProperty Name="SanPham_Sale" Relationship="SportModel.FK__SanPham_S__MaThe__30C33EC3" FromRole="TheThao" ToRole="SanPham_Sale" />
+        </EntityType>
+        <Association Name="FK__BienTheSa__MaMau__5EBF139D">
+          <End Role="MauSac" Type="Self.MauSac" Multiplicity="0..1" />
+          <End Role="BienTheSanPham" Type="Self.BienTheSanPham" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MauSac">
+              <PropertyRef Name="MaMau" />
+            </Principal>
+            <Dependent Role="BienTheSanPham">
+              <PropertyRef Name="MaMau" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__BienTheSa__MaSan__5DCAEF64">
+          <End Role="SanPham" Type="Self.SanPham" Multiplicity="0..1" />
+          <End Role="BienTheSanPham" Type="Self.BienTheSanPham" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SanPham">
+              <PropertyRef Name="MaSanPham" />
+            </Principal>
+            <Dependent Role="BienTheSanPham">
+              <PropertyRef Name="MaSanPham" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__BienTheSa__MaSiz__5FB337D6">
+          <End Role="Size" Type="Self.Size" Multiplicity="0..1" />
+          <End Role="BienTheSanPham" Type="Self.BienTheSanPham" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Size">
+              <PropertyRef Name="MaSize" />
+            </Principal>
+            <Dependent Role="BienTheSanPham">
+              <PropertyRef Name="MaSize" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ChiTietDo__MaBie__6B24EA82">
+          <End Role="BienTheSanPham" Type="Self.BienTheSanPham" Multiplicity="1" />
+          <End Role="ChiTietDonHang" Type="Self.ChiTietDonHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BienTheSanPham">
+              <PropertyRef Name="MaBienThe" />
+            </Principal>
+            <Dependent Role="ChiTietDonHang">
+              <PropertyRef Name="MaBienThe" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__GioHang__MaBienT__6383C8BA">
+          <End Role="BienTheSanPham" Type="Self.BienTheSanPham" Multiplicity="0..1" />
+          <End Role="GioHang" Type="Self.GioHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BienTheSanPham">
+              <PropertyRef Name="MaBienThe" />
+            </Principal>
+            <Dependent Role="GioHang">
+              <PropertyRef Name="MaBienThe" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ChiTietDo__MaDon__6A30C649">
+          <End Role="DonHang" Type="Self.DonHang" Multiplicity="1" />
+          <End Role="ChiTietDonHang" Type="Self.ChiTietDonHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DonHang">
+              <PropertyRef Name="MaDonHang" />
+            </Principal>
+            <Dependent Role="ChiTietDonHang">
+              <PropertyRef Name="MaDonHang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DanhGia__MaSanPh__778AC167">
+          <End Role="SanPham" Type="Self.SanPham" Multiplicity="0..1" />
+          <End Role="DanhGia" Type="Self.DanhGia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SanPham">
+              <PropertyRef Name="MaSanPham" />
+            </Principal>
+            <Dependent Role="DanhGia">
+              <PropertyRef Name="MaSanPham" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DanhGia__MaTaiKh__76969D2E">
+          <End Role="TaiKhoan" Type="Self.TaiKhoan" Multiplicity="0..1" />
+          <End Role="DanhGia" Type="Self.DanhGia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TaiKhoan">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Principal>
+            <Dependent Role="DanhGia">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SanPham__MaDanhM__5629CD9C">
+          <End Role="DanhMuc" Type="Self.DanhMuc" Multiplicity="0..1" />
+          <End Role="SanPham" Type="Self.SanPham" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DanhMuc">
+              <PropertyRef Name="MaDanhMuc" />
+            </Principal>
+            <Dependent Role="SanPham">
+              <PropertyRef Name="MaDanhMuc" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DonHang__MaTaiKh__66603565">
+          <End Role="TaiKhoan" Type="Self.TaiKhoan" Multiplicity="0..1" />
+          <End Role="DonHang" Type="Self.DonHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TaiKhoan">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Principal>
+            <Dependent Role="DonHang">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__GioHang__MaTaiKh__628FA481">
+          <End Role="TaiKhoan" Type="Self.TaiKhoan" Multiplicity="0..1" />
+          <End Role="GioHang" Type="Self.GioHang" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TaiKhoan">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Principal>
+            <Dependent Role="GioHang">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SanPham__MaGioiT__571DF1D5">
+          <End Role="GioiTinh" Type="Self.GioiTinh" Multiplicity="0..1" />
+          <End Role="SanPham" Type="Self.SanPham" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GioiTinh">
+              <PropertyRef Name="MaGioiTinh" />
+            </Principal>
+            <Dependent Role="SanPham">
+              <PropertyRef Name="MaGioiTinh" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SanPham__MaTheTh__5812160E">
+          <End Role="TheThao" Type="Self.TheThao" Multiplicity="0..1" />
+          <End Role="SanPham" Type="Self.SanPham" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TheThao">
+              <PropertyRef Name="MaTheThao" />
+            </Principal>
+            <Dependent Role="SanPham">
+              <PropertyRef Name="MaTheThao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="SportEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Banners" EntityType="Self.Banner" />
+          <EntitySet Name="BienTheSanPhams" EntityType="Self.BienTheSanPham" />
+          <EntitySet Name="ChiTietDonHangs" EntityType="Self.ChiTietDonHang" />
+          <EntitySet Name="DanhGias" EntityType="Self.DanhGia" />
+          <EntitySet Name="DanhMucs" EntityType="Self.DanhMuc" />
+          <EntitySet Name="DonHangs" EntityType="Self.DonHang" />
+          <EntitySet Name="GioHangs" EntityType="Self.GioHang" />
+          <EntitySet Name="GioiTinhs" EntityType="Self.GioiTinh" />
+          <EntitySet Name="MauSacs" EntityType="Self.MauSac" />
+          <EntitySet Name="SanPhams" EntityType="Self.SanPham" />
+          <EntitySet Name="Sizes" EntityType="Self.Size" />
+          <EntitySet Name="TaiKhoans" EntityType="Self.TaiKhoan" />
+          <EntitySet Name="TheThaos" EntityType="Self.TheThao" />
+          <AssociationSet Name="FK__BienTheSa__MaMau__5EBF139D" Association="Self.FK__BienTheSa__MaMau__5EBF139D">
+            <End Role="MauSac" EntitySet="MauSacs" />
+            <End Role="BienTheSanPham" EntitySet="BienTheSanPhams" />
+          </AssociationSet>
+          <AssociationSet Name="FK__BienTheSa__MaSan__5DCAEF64" Association="Self.FK__BienTheSa__MaSan__5DCAEF64">
+            <End Role="SanPham" EntitySet="SanPhams" />
+            <End Role="BienTheSanPham" EntitySet="BienTheSanPhams" />
+          </AssociationSet>
+          <AssociationSet Name="FK__BienTheSa__MaSiz__5FB337D6" Association="Self.FK__BienTheSa__MaSiz__5FB337D6">
+            <End Role="Size" EntitySet="Sizes" />
+            <End Role="BienTheSanPham" EntitySet="BienTheSanPhams" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ChiTietDo__MaBie__6B24EA82" Association="Self.FK__ChiTietDo__MaBie__6B24EA82">
+            <End Role="BienTheSanPham" EntitySet="BienTheSanPhams" />
+            <End Role="ChiTietDonHang" EntitySet="ChiTietDonHangs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__GioHang__MaBienT__6383C8BA" Association="Self.FK__GioHang__MaBienT__6383C8BA">
+            <End Role="BienTheSanPham" EntitySet="BienTheSanPhams" />
+            <End Role="GioHang" EntitySet="GioHangs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ChiTietDo__MaDon__6A30C649" Association="Self.FK__ChiTietDo__MaDon__6A30C649">
+            <End Role="DonHang" EntitySet="DonHangs" />
+            <End Role="ChiTietDonHang" EntitySet="ChiTietDonHangs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DanhGia__MaSanPh__778AC167" Association="Self.FK__DanhGia__MaSanPh__778AC167">
+            <End Role="SanPham" EntitySet="SanPhams" />
+            <End Role="DanhGia" EntitySet="DanhGias" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DanhGia__MaTaiKh__76969D2E" Association="Self.FK__DanhGia__MaTaiKh__76969D2E">
+            <End Role="TaiKhoan" EntitySet="TaiKhoans" />
+            <End Role="DanhGia" EntitySet="DanhGias" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SanPham__MaDanhM__5629CD9C" Association="Self.FK__SanPham__MaDanhM__5629CD9C">
+            <End Role="DanhMuc" EntitySet="DanhMucs" />
+            <End Role="SanPham" EntitySet="SanPhams" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DonHang__MaTaiKh__66603565" Association="Self.FK__DonHang__MaTaiKh__66603565">
+            <End Role="TaiKhoan" EntitySet="TaiKhoans" />
+            <End Role="DonHang" EntitySet="DonHangs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__GioHang__MaTaiKh__628FA481" Association="Self.FK__GioHang__MaTaiKh__628FA481">
+            <End Role="TaiKhoan" EntitySet="TaiKhoans" />
+            <End Role="GioHang" EntitySet="GioHangs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SanPham__MaGioiT__571DF1D5" Association="Self.FK__SanPham__MaGioiT__571DF1D5">
+            <End Role="GioiTinh" EntitySet="GioiTinhs" />
+            <End Role="SanPham" EntitySet="SanPhams" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SanPham__MaTheTh__5812160E" Association="Self.FK__SanPham__MaTheTh__5812160E">
+            <End Role="TheThao" EntitySet="TheThaos" />
+            <End Role="SanPham" EntitySet="SanPhams" />
+          </AssociationSet>
+          <EntitySet Name="AnhSanPhams" EntityType="SportModel.AnhSanPham" />
+          <EntitySet Name="Sales" EntityType="SportModel.Sale" />
+          <EntitySet Name="SanPham_Sale" EntityType="SportModel.SanPham_Sale" />
+          <AssociationSet Name="FK__AnhSanPha__MaSan__29221CFB" Association="SportModel.FK__AnhSanPha__MaSan__29221CFB">
+            <End Role="SanPham" EntitySet="SanPhams" />
+            <End Role="AnhSanPham" EntitySet="AnhSanPhams" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SanPham_S__MaDan__2FCF1A8A" Association="SportModel.FK__SanPham_S__MaDan__2FCF1A8A">
+            <End Role="DanhMuc" EntitySet="DanhMucs" />
+            <End Role="SanPham_Sale" EntitySet="SanPham_Sale" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SanPham_S__MaSal__2DE6D218" Association="SportModel.FK__SanPham_S__MaSal__2DE6D218">
+            <End Role="Sale" EntitySet="Sales" />
+            <End Role="SanPham_Sale" EntitySet="SanPham_Sale" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SanPham_S__MaSan__2EDAF651" Association="SportModel.FK__SanPham_S__MaSan__2EDAF651">
+            <End Role="SanPham" EntitySet="SanPhams" />
+            <End Role="SanPham_Sale" EntitySet="SanPham_Sale" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SanPham_S__MaThe__30C33EC3" Association="SportModel.FK__SanPham_S__MaThe__30C33EC3">
+            <End Role="TheThao" EntitySet="TheThaos" />
+            <End Role="SanPham_Sale" EntitySet="SanPham_Sale" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DanhGia_DonHang" Association="SportModel.FK_DanhGia_DonHang">
+            <End Role="DonHang" EntitySet="DonHangs" />
+            <End Role="DanhGia" EntitySet="DanhGias" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SanPhamSale_GioiTinh" Association="SportModel.FK_SanPhamSale_GioiTinh">
+            <End Role="GioiTinh" EntitySet="GioiTinhs" />
+            <End Role="SanPham_Sale" EntitySet="SanPham_Sale" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="AnhSanPham">
+          <Key>
+            <PropertyRef Name="MaAnh" />
+          </Key>
+          <Property Name="MaAnh" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaSanPham" Type="Int32" />
+          <Property Name="TenFileAnh" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="SanPham" Relationship="SportModel.FK__AnhSanPha__MaSan__29221CFB" FromRole="AnhSanPham" ToRole="SanPham" />
+        </EntityType>
+        <EntityType Name="Sale">
+          <Key>
+            <PropertyRef Name="MaSale" />
+          </Key>
+          <Property Name="MaSale" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenChuongTrinh" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="GiaTriGiamPhanTram" Type="Int32" />
+          <Property Name="NgayBatDau" Type="DateTime" Precision="0" />
+          <Property Name="NgayKetThuc" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="SanPham_Sale" Relationship="SportModel.FK__SanPham_S__MaSal__2DE6D218" FromRole="Sale" ToRole="SanPham_Sale" />
+        </EntityType>
+        <EntityType Name="SanPham_Sale">
+          <Key>
+            <PropertyRef Name="MaSanPhamSale" />
+          </Key>
+          <Property Name="MaSanPhamSale" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaSale" Type="Int32" />
+          <Property Name="MaSanPham" Type="Int32" />
+          <Property Name="MaDanhMuc" Type="Int32" />
+          <Property Name="MaTheThao" Type="Int32" />
+          <NavigationProperty Name="DanhMuc" Relationship="SportModel.FK__SanPham_S__MaDan__2FCF1A8A" FromRole="SanPham_Sale" ToRole="DanhMuc" />
+          <NavigationProperty Name="Sale" Relationship="SportModel.FK__SanPham_S__MaSal__2DE6D218" FromRole="SanPham_Sale" ToRole="Sale" />
+          <NavigationProperty Name="SanPham" Relationship="SportModel.FK__SanPham_S__MaSan__2EDAF651" FromRole="SanPham_Sale" ToRole="SanPham" />
+          <NavigationProperty Name="TheThao" Relationship="SportModel.FK__SanPham_S__MaThe__30C33EC3" FromRole="SanPham_Sale" ToRole="TheThao" />
+          <Property Name="MaGioiTinh" Type="Int32" />
+          <NavigationProperty Name="GioiTinh" Relationship="SportModel.FK_SanPhamSale_GioiTinh" FromRole="SanPham_Sale" ToRole="GioiTinh" />
+        </EntityType>
+        <Association Name="FK__AnhSanPha__MaSan__29221CFB">
+          <End Type="SportModel.SanPham" Role="SanPham" Multiplicity="0..1" />
+          <End Type="SportModel.AnhSanPham" Role="AnhSanPham" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SanPham">
+              <PropertyRef Name="MaSanPham" />
+            </Principal>
+            <Dependent Role="AnhSanPham">
+              <PropertyRef Name="MaSanPham" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SanPham_S__MaDan__2FCF1A8A">
+          <End Type="SportModel.DanhMuc" Role="DanhMuc" Multiplicity="0..1" />
+          <End Type="SportModel.SanPham_Sale" Role="SanPham_Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DanhMuc">
+              <PropertyRef Name="MaDanhMuc" />
+            </Principal>
+            <Dependent Role="SanPham_Sale">
+              <PropertyRef Name="MaDanhMuc" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SanPham_S__MaSal__2DE6D218">
+          <End Type="SportModel.Sale" Role="Sale" Multiplicity="0..1" />
+          <End Type="SportModel.SanPham_Sale" Role="SanPham_Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sale">
+              <PropertyRef Name="MaSale" />
+            </Principal>
+            <Dependent Role="SanPham_Sale">
+              <PropertyRef Name="MaSale" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SanPham_S__MaSan__2EDAF651">
+          <End Type="SportModel.SanPham" Role="SanPham" Multiplicity="0..1" />
+          <End Type="SportModel.SanPham_Sale" Role="SanPham_Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SanPham">
+              <PropertyRef Name="MaSanPham" />
+            </Principal>
+            <Dependent Role="SanPham_Sale">
+              <PropertyRef Name="MaSanPham" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SanPham_S__MaThe__30C33EC3">
+          <End Type="SportModel.TheThao" Role="TheThao" Multiplicity="0..1" />
+          <End Type="SportModel.SanPham_Sale" Role="SanPham_Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TheThao">
+              <PropertyRef Name="MaTheThao" />
+            </Principal>
+            <Dependent Role="SanPham_Sale">
+              <PropertyRef Name="MaTheThao" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DanhGia_DonHang">
+          <End Type="SportModel.DonHang" Role="DonHang" Multiplicity="1" />
+          <End Type="SportModel.DanhGia" Role="DanhGia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DonHang">
+              <PropertyRef Name="MaDonHang" />
+            </Principal>
+            <Dependent Role="DanhGia">
+              <PropertyRef Name="MaDonHang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SanPhamSale_GioiTinh">
+          <End Type="SportModel.GioiTinh" Role="GioiTinh" Multiplicity="0..1" />
+          <End Type="SportModel.SanPham_Sale" Role="SanPham_Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GioiTinh">
+              <PropertyRef Name="MaGioiTinh" />
+            </Principal>
+            <Dependent Role="SanPham_Sale">
+              <PropertyRef Name="MaGioiTinh" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="SportModelStoreContainer" CdmEntityContainer="SportEntities1">
+          <EntitySetMapping Name="Banners">
+            <EntityTypeMapping TypeName="SportModel.Banner">
+              <MappingFragment StoreEntitySet="Banner">
+                <ScalarProperty Name="MaBanner" ColumnName="MaBanner" />
+                <ScalarProperty Name="TenAnhBanner" ColumnName="TenAnhBanner" />
+                <ScalarProperty Name="An" ColumnName="An" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BienTheSanPhams">
+            <EntityTypeMapping TypeName="SportModel.BienTheSanPham">
+              <MappingFragment StoreEntitySet="BienTheSanPham">
+                <ScalarProperty Name="An" ColumnName="An" />
+                <ScalarProperty Name="MaBienThe" ColumnName="MaBienThe" />
+                <ScalarProperty Name="MaSanPham" ColumnName="MaSanPham" />
+                <ScalarProperty Name="MaMau" ColumnName="MaMau" />
+                <ScalarProperty Name="MaSize" ColumnName="MaSize" />
+                <ScalarProperty Name="SoLuongTonKho" ColumnName="SoLuongTonKho" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ChiTietDonHangs">
+            <EntityTypeMapping TypeName="SportModel.ChiTietDonHang">
+              <MappingFragment StoreEntitySet="ChiTietDonHang">
+                <ScalarProperty Name="MaDonHang" ColumnName="MaDonHang" />
+                <ScalarProperty Name="MaBienThe" ColumnName="MaBienThe" />
+                <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+                <ScalarProperty Name="DonGiaTaiThoiDiemMua" ColumnName="DonGiaTaiThoiDiemMua" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DanhGias">
+            <EntityTypeMapping TypeName="SportModel.DanhGia">
+              <MappingFragment StoreEntitySet="DanhGia">
+                <ScalarProperty Name="MaDonHang" ColumnName="MaDonHang" />
+                <ScalarProperty Name="MaDanhGia" ColumnName="MaDanhGia" />
+                <ScalarProperty Name="SoDiem" ColumnName="SoDiem" />
+                <ScalarProperty Name="NoiDungDanhGia" ColumnName="NoiDungDanhGia" />
+                <ScalarProperty Name="NgayDanhGia" ColumnName="NgayDanhGia" />
+                <ScalarProperty Name="MaTaiKhoan" ColumnName="MaTaiKhoan" />
+                <ScalarProperty Name="MaSanPham" ColumnName="MaSanPham" />
+                <ScalarProperty Name="An" ColumnName="An" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DanhMucs">
+            <EntityTypeMapping TypeName="SportModel.DanhMuc">
+              <MappingFragment StoreEntitySet="DanhMuc">
+                <ScalarProperty Name="MaDanhMuc" ColumnName="MaDanhMuc" />
+                <ScalarProperty Name="TenDanhMuc" ColumnName="TenDanhMuc" />
+                <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+                <ScalarProperty Name="AnhDanhMuc" ColumnName="AnhDanhMuc" />
+                <ScalarProperty Name="An" ColumnName="An" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DonHangs">
+            <EntityTypeMapping TypeName="SportModel.DonHang">
+              <MappingFragment StoreEntitySet="DonHang">
+                <ScalarProperty Name="TrangThaiDonHang" ColumnName="TrangThaiDonHang" />
+                <ScalarProperty Name="MaDonHang" ColumnName="MaDonHang" />
+                <ScalarProperty Name="MaTaiKhoan" ColumnName="MaTaiKhoan" />
+                <ScalarProperty Name="DiaChiGiaoHang" ColumnName="DiaChiGiaoHang" />
+                <ScalarProperty Name="TenNguoiNhan" ColumnName="TenNguoiNhan" />
+                <ScalarProperty Name="SoDienThoaiNhan" ColumnName="SoDienThoaiNhan" />
+                <ScalarProperty Name="TongTien" ColumnName="TongTien" />
+                <ScalarProperty Name="NgayDatHang" ColumnName="NgayDatHang" />
+                <ScalarProperty Name="PhuongThucThanhToan" ColumnName="PhuongThucThanhToan" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GioHangs">
+            <EntityTypeMapping TypeName="SportModel.GioHang">
+              <MappingFragment StoreEntitySet="GioHang">
+                <ScalarProperty Name="MaGioHang" ColumnName="MaGioHang" />
+                <ScalarProperty Name="MaTaiKhoan" ColumnName="MaTaiKhoan" />
+                <ScalarProperty Name="MaBienThe" ColumnName="MaBienThe" />
+                <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GioiTinhs">
+            <EntityTypeMapping TypeName="SportModel.GioiTinh">
+              <MappingFragment StoreEntitySet="GioiTinh">
+                <ScalarProperty Name="MaGioiTinh" ColumnName="MaGioiTinh" />
+                <ScalarProperty Name="TenGioiTinh" ColumnName="TenGioiTinh" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MauSacs">
+            <EntityTypeMapping TypeName="SportModel.MauSac">
+              <MappingFragment StoreEntitySet="MauSac">
+                <ScalarProperty Name="MaMau" ColumnName="MaMau" />
+                <ScalarProperty Name="TenMau" ColumnName="TenMau" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SanPhams">
+            <EntityTypeMapping TypeName="SportModel.SanPham">
+              <MappingFragment StoreEntitySet="SanPham">
+                <ScalarProperty Name="LuotBan" ColumnName="LuotBan" />
+                <ScalarProperty Name="MaSanPham" ColumnName="MaSanPham" />
+                <ScalarProperty Name="TenSanPham" ColumnName="TenSanPham" />
+                <ScalarProperty Name="MoTaSanPham" ColumnName="MoTaSanPham" />
+                <ScalarProperty Name="GiaBan" ColumnName="GiaBan" />
+                <ScalarProperty Name="AnhBia" ColumnName="AnhBia" />
+                <ScalarProperty Name="MaDanhMuc" ColumnName="MaDanhMuc" />
+                <ScalarProperty Name="MaGioiTinh" ColumnName="MaGioiTinh" />
+                <ScalarProperty Name="MaTheThao" ColumnName="MaTheThao" />
+                <ScalarProperty Name="An" ColumnName="An" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Sizes">
+            <EntityTypeMapping TypeName="SportModel.Size">
+              <MappingFragment StoreEntitySet="Size">
+                <ScalarProperty Name="MaSize" ColumnName="MaSize" />
+                <ScalarProperty Name="TenSize" ColumnName="TenSize" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TaiKhoans">
+            <EntityTypeMapping TypeName="SportModel.TaiKhoan">
+              <MappingFragment StoreEntitySet="TaiKhoan">
+                <ScalarProperty Name="MaTaiKhoan" ColumnName="MaTaiKhoan" />
+                <ScalarProperty Name="TenNguoiDung" ColumnName="TenNguoiDung" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="MatKhau" ColumnName="MatKhau" />
+                <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+                <ScalarProperty Name="SoDienThoai" ColumnName="SoDienThoai" />
+                <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+                <ScalarProperty Name="LoaiTaiKhoan" ColumnName="LoaiTaiKhoan" />
+                <ScalarProperty Name="AnhDaiDien" ColumnName="AnhDaiDien" />
+                <ScalarProperty Name="An" ColumnName="An" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TheThaos">
+            <EntityTypeMapping TypeName="SportModel.TheThao">
+              <MappingFragment StoreEntitySet="TheThao">
+                <ScalarProperty Name="NoiBat" ColumnName="NoiBat" />
+                <ScalarProperty Name="MaTheThao" ColumnName="MaTheThao" />
+                <ScalarProperty Name="TenTheThao" ColumnName="TenTheThao" />
+                <ScalarProperty Name="AnhTheThao" ColumnName="AnhTheThao" />
+                <ScalarProperty Name="An" ColumnName="An" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AnhSanPhams">
+            <EntityTypeMapping TypeName="SportModel.AnhSanPham">
+              <MappingFragment StoreEntitySet="AnhSanPham">
+                <ScalarProperty Name="TenFileAnh" ColumnName="TenFileAnh" />
+                <ScalarProperty Name="MaSanPham" ColumnName="MaSanPham" />
+                <ScalarProperty Name="MaAnh" ColumnName="MaAnh" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Sales">
+            <EntityTypeMapping TypeName="SportModel.Sale">
+              <MappingFragment StoreEntitySet="Sale">
+                <ScalarProperty Name="NgayKetThuc" ColumnName="NgayKetThuc" />
+                <ScalarProperty Name="NgayBatDau" ColumnName="NgayBatDau" />
+                <ScalarProperty Name="GiaTriGiamPhanTram" ColumnName="GiaTriGiamPhanTram" />
+                <ScalarProperty Name="TenChuongTrinh" ColumnName="TenChuongTrinh" />
+                <ScalarProperty Name="MaSale" ColumnName="MaSale" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SanPham_Sale">
+            <EntityTypeMapping TypeName="SportModel.SanPham_Sale">
+              <MappingFragment StoreEntitySet="SanPham_Sale">
+                <ScalarProperty Name="MaGioiTinh" ColumnName="MaGioiTinh" />
+                <ScalarProperty Name="MaTheThao" ColumnName="MaTheThao" />
+                <ScalarProperty Name="MaDanhMuc" ColumnName="MaDanhMuc" />
+                <ScalarProperty Name="MaSanPham" ColumnName="MaSanPham" />
+                <ScalarProperty Name="MaSale" ColumnName="MaSale" />
+                <ScalarProperty Name="MaSanPhamSale" ColumnName="MaSanPhamSale" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

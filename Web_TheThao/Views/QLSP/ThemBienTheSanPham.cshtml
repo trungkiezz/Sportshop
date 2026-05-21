@@ -1,0 +1,323 @@
+﻿
+@{
+    ViewBag.Title = "ThemBienTheSanPham";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    :root {
+        --primary-color: #0d6efd;
+    }
+
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    .admin-card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+
+    .product-info {
+        background: linear-gradient(135deg, #ffffff, #f8f9fa);
+    }
+
+    .variant-table th {
+        background-color: #f1f3f5;
+        font-weight: 600;
+        color: #495057;
+    }
+
+    .variant-table tbody tr:hover {
+        background-color: #f8f9fa;
+        transition: all 0.2s;
+    }
+
+    .btn-add {
+        padding: 10px 24px;
+        border-radius: 12px;
+        font-weight: 600;
+    }
+
+    .form-control, .form-select {
+        border-radius: 12px;
+        padding: 12px 16px;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+        }
+
+    .product-image {
+        width: 180px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 16px;
+        border: 1px solid #e9ecef;
+    }
+
+    .section-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #212529;
+        margin-bottom: 1.5rem;
+    }
+</style>
+<div class="container pt-5">
+    @if (TempData["AnBienThe"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mt-5" role="alert">
+            <b>@TempData["AnBienThe"]</b>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["SuaBienThe"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mt-5" role="alert">
+            <b>@TempData["SuaBienThe"]</b>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-0">Thêm Biến Thể Sản Phẩm</h2>
+            <p class="text-muted mb-0">Quản lý các phiên bản sản phẩm theo màu sắc và kích thước</p>
+        </div>
+        <a href="/Admin/QuanLySanPham/" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>Quay lại danh sách sản phẩm
+        </a>
+    </div>
+
+    <div class="card admin-card mb-4">
+        <div class="card-body p-4">
+            <div class="row align-items-center">
+                <div class="col-md-3 text-center text-md-start">
+                    <img src="~/IMG/SanPham/@Model.AnhBia"
+                         alt="@Model.TenSanPham"
+                         class="product-image shadow-sm">
+                </div>
+                <div class="col-md-9">
+                    <div class="d-flex flex-column">
+                        <span class="text-muted small">Mã sản phẩm: #@Model.MaSanPham</span>
+                        <div class="d-flex justify-content-start align-items-center">
+                            <span class="bg-light p-2 rounded rounded-5 small fw-bold text-muted">@Model.DanhMuc.TenDanhMuc</span>
+                            <span class="bg-light p-2 rounded rounded-5 small fw-bold text-muted mx-2">@Model.TheThao.TenTheThao</span>
+                            <span class="bg-light p-2 rounded rounded-5 small fw-bold text-muted">@Model.GioiTinh.TenGioiTinh</span>
+                        </div>
+                        <h4 class="fw-bold mb-2">@Model.TenSanPham</h4>
+                        <p class="text-muted mb-3">
+                            @Model.MoTaSanPham
+                        </p>
+                        <div class="d-flex align-items-center gap-3">
+                            <div>
+                                <span class="text-muted small">Giá bán:</span><br>
+                                <span class="fw-bold fs-4 text-success">@String.Format("{0:N0} đ", Model.GiaBan)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row align-items-stretch">
+        <div class="col-lg-5 mb-4 d-flex flex-column">
+            <div class="card admin-card flex-fill">
+                <div class="card-header bg-white border-0 pt-4 pb-0">
+                    <h5 class="section-title">
+                        <i class="bi bi-plus-circle me-2"></i>Thêm biến thể mới
+                    </h5>
+                </div>
+                <div class="card-body pt-0">
+                    <form action="/QLSP/ThemBienTheSanPham/" method="post">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Màu sắc</label>
+                            <select name="MauSac" class="form-select" required>
+                                <option value="">Chọn màu sắc</option>
+                                @foreach (var item in ViewBag.MauSac)
+                                {
+                                    <option value="@item.MaMau">@item.TenMau</option>
+                                })
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Kích thước (Size)</label>
+                            <select name="Size" class="form-select" required>
+                                <option value="">Chọn size</option>
+                                @foreach (var item in ViewBag.Size)
+                                {
+                                    <option value="@item.MaSize">@item.TenSize</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Số lượng tồn kho</label>
+                            <input type="number" class="form-control" required
+                                   placeholder="Nhập số lượng" min="1" name="SoLuongTonKho">
+                        </div>
+                        <input type="hidden" name="MaSanPham" value="@Model.MaSanPham">
+                        <span class="text-muted small mb-3 d-block">Lưu ý: Biến thể được xác định bởi sự kết hợp giữa màu sắc và kích thước. Ví dụ: "Đen - Size M".</span>
+                        <span class="text-danger small my-2">@ViewBag.Error</span>
+                        <span class="text-success small my-2">@ViewBag.Success</span>
+                        <button type="submit"
+                                class="btn btn-primary w-100 btn-add">
+                            <i class="bi bi-plus-lg me-2"></i>Thêm biến thể
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7 d-flex flex-column">
+            <div class="card admin-card flex-fill">
+                <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center pt-4 pb-3">
+                    <h5 class="section-title mb-0">
+                        <i class="bi bi-list-ul me-2"></i>Danh sách biến thể
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table variant-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th width="35%">Màu sắc</th>
+                                    <th width="20%">Size</th>
+                                    <th width="25%">Số lượng</th>
+                                    <th width="20%" class="text-end">Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="variantTableBody">
+                                @foreach (var item in ViewBag.BienTheSanPham)
+                                {
+                                    <tr>
+                                        <td>@item.MauSac.TenMau</td>
+                                        <td>@item.Size.TenSize</td>
+                                        <td>@item.SoLuongTonKho</td>
+                                        <td class="text-end d-flex justify-content-end gap-2">
+
+                                            <button type="button"
+                                                    class="btn btn-sm btn-outline-primary btn-edit"
+                                                    data-id="@item.MaBienThe"
+                                                    data-mau="@item.MaMau"
+                                                    data-size="@item.MaSize"
+                                                    data-soluong="@item.SoLuongTonKho">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+
+                                            <form action="/QLSP/AnBienTheSanPham/" method="post">
+                                                <input type="hidden" name="MaBienThe" value="@item.MaBienThe">
+                                                <input type="hidden" name="MaSanPham" value="@Model.MaSanPham" />
+
+                                                @if (item.An == 0)
+                                                {
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                }
+                                                else
+                                                {
+                                                    <button type="submit" class="btn btn-sm btn-outline-success">
+                                                        <i class="bi bi-eye"></i>
+                                                    </button>
+                                                }
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card admin-card mt-4">
+                <div class="card-header bg-white border-0 pt-4 pb-3">
+                    <h5 class="section-title mb-0">
+                        <i class="bi bi-pencil-square me-2"></i>Sửa biến thể
+                    </h5>
+                </div>
+
+                <div class="card-body">
+                    <form action="/QLSP/SuaBienTheSanPham" method="post">
+                        <input type="hidden" id="editMaBienThe" name="MaBienThe" />
+                        <input type="hidden" name="MaSanPham" value="@Model.MaSanPham" />
+
+                        <div class="row g-3">
+
+                            <div class="col-md-4">
+                                <label class="form-label">Màu sắc</label>
+                                <select id="editMau" name="MauSac" class="form-select" required>
+                                    <option value="">Chọn màu sắc</option>
+                                    @foreach (var mau in ViewBag.MauSac)
+                                    {
+                                        <option value="@mau.MaMau">@mau.TenMau</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Size</label>
+                                <select id="editSize" name="Size" class="form-select" required>
+                                    <option value="">Chọn size</option>
+                                    @foreach (var size in ViewBag.Size)
+                                    {
+                                        <option value="@size.MaSize">@size.TenSize</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Số lượng</label>
+                                <input type="number" min="0" id="editSoLuong" name="SoLuongTonKho" class="form-control" required />
+                            </div>
+
+                        </div>
+
+                        <div class="mt-4 d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save me-1"></i>Cập nhật
+                            </button>
+
+                            <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                                Hủy
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll(".btn-edit").forEach(btn => {
+        btn.addEventListener("click", function () {
+
+            let id = this.dataset.id;
+            let mau = this.dataset.mau;
+            let size = this.dataset.size;
+            let soluong = this.dataset.soluong;
+
+            document.getElementById("editMaBienThe").value = id;
+            document.getElementById("editMau").value = mau;
+            document.getElementById("editSize").value = size;
+            document.getElementById("editSoLuong").value = soluong;
+
+            document.getElementById("editMaBienThe").scrollIntoView({
+                behavior: "smooth"
+            });
+        });
+    });
+
+    function resetForm() {
+        document.getElementById("editMaBienThe").value = "";
+        document.getElementById("editSoLuong").value = "";
+    }
+</script>

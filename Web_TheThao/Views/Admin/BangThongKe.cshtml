@@ -1,0 +1,209 @@
+﻿
+@{
+    ViewBag.Title = "BangThongKe";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f8f9fb;
+    }
+
+    h3 {
+        font-family: 'Manrope', sans-serif;
+    }
+
+    .filter-box {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    }
+
+        .filter-box .form-control {
+            height: 56px;
+            font-size: 15px;
+            padding: 0 16px;
+            border-radius: 10px;
+        }
+
+        .filter-box .btn {
+            height: 56px;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+    table tbody tr td {
+        padding: 30px 18px!important; 
+        font-size: 15px;
+    }
+
+    table thead th {
+        padding: 30px 18px!important;
+    }
+
+    table tfoot td {
+        padding: 30px 18px!important;
+    }
+
+    table tbody tr {
+        border-bottom: 12px solid #f8f9fb;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #eef1f7;
+        transition: 0.2s;
+    }
+    .table {
+        min-width: 900px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+    .table-hover tbody tr:hover {
+        background-color: #f1f3f9;
+        transition: 0.2s;
+    }
+
+    .pagination-box {
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+        padding: 14px 20px;
+    }
+    .btn-custom {
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-size: 14px;
+        min-width: 42px;
+    }
+</style>
+
+<main class="container-xl py-4">
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show mt-5" role="alert">
+            <b>@ViewBag.Error</b>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    <section class="filter-box mb-4">
+        <form action="/Admin/BangThongKe/" method="post" class="row g-4 align-items-end">
+            <div class="col-md-4">
+                <label class="text-uppercase small fw-bold text-secondary mb-2">Ngày bắt đầu</label>
+                <input type="date" name="BatDau" class="form-control shadow-sm py-2">
+            </div>
+            <div class="col-md-4">
+                <label class="text-uppercase small fw-bold text-secondary mb-2">Ngày kết thúc</label>
+                <input type="date" name="KetThuc" class="form-control shadow-sm py-2">
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-dark w-100 py-3 fw-semibold">
+                    <i class="bi bi-funnel me-2"></i>
+                    Lọc dữ liệu
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <section class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center py-4">
+            <h3 class="h6 mb-0 fw-bold d-flex align-items-center gap-2 text-dark">
+                <i class="bi bi-bar-chart-line"></i>
+                Báo Cáo Doanh Thu Chi Tiết
+            </h3>
+            <button class="btn btn-light border" onclick="printInvoice()">
+                <i class="bi bi-download"></i>
+            </button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light text-uppercase small text-secondary">
+                    <tr>
+                        <th style="width:80px;">Mã</th>
+                        <th>Tên sản phẩm</th>
+                        <th class="text-center">Số lượng</th>
+                        <th class="text-end">Đơn giá</th>
+                        <th class="text-center">Ngày bán</th>
+                        <th class="text-end">Thành tiền</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="text-muted">@item.DonHang.MaDonHang</td>
+
+                            <td class="fw-semibold">@item.BienTheSanPham.SanPham.TenSanPham</td>
+                            <td class="text-center">@item.SoLuong</td>
+                            <td class="text-end">@String.Format("{0:N0} đ", item.BienTheSanPham.SanPham.GiaBan)</td>
+
+                            <td class="text-center text-muted">
+                                <small>@(item.DonHang.NgayDatHang?.ToString("dd-MM-yyyy") ?? "")</small>
+                            </td>
+                            <td class="text-end fw-bold text-dark">
+                                @String.Format("{0:N0} đ", (item.SoLuong * item.BienTheSanPham.SanPham.GiaBan))
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+                <tfoot class="table-dark">
+                    <tr>
+                        <td colspan="5" class="fw-bold text-uppercase small">Tổng doanh thu</td>
+                        <td class="text-end fw-bold fs-5">@String.Format("{0:N0} đ", ViewBag.TongDoanhThu)</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </section>
+
+    <div class="pagination-box d-flex justify-content-between align-items-center mt-2">
+        <span class="text-muted">
+            Trang @Model.PageNumber / @Model.PageCount
+        </span>
+
+        <div class="d-flex gap-2">
+
+            <a href="@Url.Action("BangThongKe", new {
+                page = Model.PageNumber - 1,
+                BatDau = Request["BatDau"],
+                KetThuc = Request["KetThuc"]
+            })"
+               class="btn btn-outline-secondary btn-sm btn-custom @(Model.PageNumber == 1 ? "disabled" : "")">
+                &lt;
+            </a>
+
+         
+            @for (int i = 1; i <= Model.PageCount; i++)
+            {
+                <a href="@Url.Action("BangThongKe", new {
+                    page = i,
+                    BatDau = Request["BatDau"],
+                    KetThuc = Request["KetThuc"]
+                })"
+                   class="btn btn-sm btn-custom @(i == Model.PageNumber ? "btn-primary" : "btn-outline-secondary")">
+                    @i
+                </a>
+            }
+
+           
+            <a href="@Url.Action("BangThongKe", new {
+                page = Model.PageNumber + 1,
+                BatDau = Request["BatDau"],
+                KetThuc = Request["KetThuc"]
+            })"
+               class="btn btn-outline-secondary btn-sm btn-custom @(Model.PageNumber == Model.PageCount ? "disabled" : "")">
+                &gt;
+            </a>
+
+        </div>
+    </div>
+</main>
+<script>
+    function printInvoice() {
+        window.print();
+    }
+</script>

@@ -1,0 +1,192 @@
+﻿
+@{
+    ViewBag.Title = "ChoXacNhan";
+    Layout = "~/Views/Shared/_LayoutProfile.cshtml";
+
+
+}
+@using Web_TheThao.Models
+@using PagedList
+@model IPagedList<DonHang>
+<style>
+    .pagination-box {
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+        padding: 14px 20px;
+    }
+
+    .btn-custom {
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-size: 14px;
+        min-width: 42px;
+    }
+</style>
+<div class="container-fluid p-4">
+    <h5 class="mb-4 fw-bold">
+        Chờ xác nhận
+    </h5>
+    @if (Model != null && Model.Any())
+    {
+        foreach (var dh in Model)
+        {
+            <div class="card shadow-sm border-0 mb-4">
+
+
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
+                    <div>
+                        @{
+                            string trangThai = "";
+                            string colorClass = "";
+
+                            switch (dh.TrangThaiDonHang)
+                            {
+                                case 1:
+                                    trangThai = "Chờ xác nhận";
+                                    colorClass = "bg-secondary-subtle text-secondary";
+                                    break;
+
+                                case 2:
+                                    trangThai = "Đang giao hàng";
+                                    colorClass = "bg-warning-subtle text-warning";
+                                    break;
+
+                                case 3:
+                                    trangThai = "Đã giao hàng";
+                                    colorClass = "bg-success-subtle text-success";
+                                    break;
+
+                                case 4:
+                                    trangThai = "Đơn hàng bị hủy";
+                                    colorClass = "bg-danger-subtle text-danger";
+                                    break;
+
+                            }
+                        }
+
+                        <span class="badge @colorClass px-3 py-2 rounded-pill">
+                            <i class="bi bi-check-circle-fill me-1"></i> @trangThai
+                        </span>
+                    </div>
+
+                    <div class="text-muted small">
+                        Mã đơn: <span class="text-dark fw-medium">@dh.MaDonHang</span>
+                    </div>
+                </div>
+
+
+                <div class="card-body">
+                    @foreach (var ct in dh.ChiTietDonHangs)
+                    {
+                        var bt = ct.BienTheSanPham;
+                        var sp = bt.SanPham;
+
+                        <div class="d-flex align-items-center mb-3">
+                            <a href="@Url.Action("ChiTietDonHang","Order", new {MaDonHang = dh.MaDonHang})">
+                                <img src="~/IMG/SanPham/@sp.AnhBia"
+                                     class="rounded border"
+                                     style="width: 80px; height: 80px; object-fit: cover;">
+                            </a>
+
+                            <div class="ms-3 flex-grow-1">
+                                <h6 class="mb-1 fw-bold text-dark">
+                                    @sp.TenSanPham
+                                </h6>
+
+                                <p class="text-muted small mb-1">
+                                    Phân loại:
+                                    @bt.MauSac.TenMau,
+                                    Size @bt.Size.TenSize
+                                </p>
+
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="small">Số lượng: x @ct.SoLuong</span>
+                                    <span class="text-dark fw-medium">
+                                        @String.Format("{0:N0}đ", ct.DonGiaTaiThoiDiemMua)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+
+                <div class="card-footer bg-white py-3 border-top-0">
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div class="text-end">
+                            <span class="me-2 text-muted">Thành tiền:</span>
+                            <span class="h5 fw-bold text-danger mb-0">
+                                @String.Format("{0:N0}đ", dh.TongTien)
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="text-end mt-3">
+                        <form action="/Order/HuyDonHang/" method="post">
+                            <input type="hidden" name="MaDonHang" value="@dh.MaDonHang" />
+                            <button type="submit" class="btn btn-danger btn-sm px-4">
+                                Hủy đơn hàng
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <img src="~/IMG/empty-order.png" style="width:150px; opacity:0.6;" />
+
+            <h5 class="mt-3 text-muted">Ở đây không có gì cả.</h5>
+            <p class="text-muted small">Hãy bắt đầu mua sắm để trải nghiệm dịch vụ của chúng tôi.</p>
+
+            <a href="/SanPham" class="btn btn-primary px-4 mt-2">
+                Mua sắm ngay
+            </a>
+        </div>
+    }
+    <div class="pagination-box d-flex justify-content-between align-items-center mt-2">
+        <span class="text-muted">
+            Trang @Model.PageNumber / @Model.PageCount
+        </span>
+
+        <div class="d-flex gap-2">
+
+            <a href="@Url.Action("ChoXacNhan", new {
+             page = Model.PageNumber - 1,
+             BatDau = Request["BatDau"],
+             KetThuc = Request["KetThuc"]
+         })"
+               class="btn btn-outline-secondary btn-sm btn-custom @(Model.PageNumber == 1 ? "disabled" : "")">
+                &lt;
+            </a>
+
+            @for (int i = 1; i <= Model.PageCount; i++)
+            {
+                <a href="@Url.Action("ChoXacNhan", new {
+                 page = i,
+                 BatDau = Request["BatDau"],
+                 KetThuc = Request["KetThuc"]
+             })"
+                   class="btn btn-sm btn-custom @(i == Model.PageNumber ? "btn-primary" : "btn-outline-secondary")">
+                    @i
+                </a>
+            }
+
+            <a href="@Url.Action("ChoXacNhan", new {
+             page = Model.PageNumber + 1,
+             BatDau = Request["BatDau"],
+             KetThuc = Request["KetThuc"]
+         })"
+               class="btn btn-outline-secondary btn-sm btn-custom @(Model.PageNumber == Model.PageCount ? "disabled" : "")">
+                &gt;
+            </a>
+
+        </div>
+    </div>
+</div>

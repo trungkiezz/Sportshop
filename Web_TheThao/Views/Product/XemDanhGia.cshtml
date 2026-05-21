@@ -1,0 +1,54 @@
+﻿
+@{
+    ViewBag.Title = "XemDanhGia";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model List<Web_TheThao.Models.DanhGia>
+
+<div class="container p-4">
+    <h5 class="fw-bold mb-4">Đánh giá của bạn</h5>
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var dg in Model)
+        {
+            <div class="border rounded p-3 mb-3">
+
+                <div class="d-flex align-items-center">
+
+                    <img src="~/IMG/SanPham/@dg.SanPham.AnhBia"
+                         style="width:70px;height:70px;object-fit:cover"
+                         class="border rounded" />
+
+                    <div class="ms-3 flex-grow-1">
+
+                        <h6 class="fw-bold mb-1">
+                            @dg.SanPham.TenSanPham
+                        </h6>
+
+                        <div class="text-warning mb-1">
+                            @for (int i = 1; i <= dg.SoDiem; i++)
+                            {
+                                <span>⭐</span>
+                            }
+                        </div>
+
+                        <p class="mb-1">@dg.NoiDungDanhGia</p>
+
+                        <small class="text-muted">
+                            @(dg.NgayDanhGia?.ToString("dd/MM/yyyy"))
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+    }
+    else
+    {
+        <p class="text-muted">Bạn chưa có đánh giá nào.</p>
+    }
+</div>

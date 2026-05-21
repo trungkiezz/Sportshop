@@ -1,0 +1,139 @@
+﻿
+@{
+    ViewBag.Title = "SuaSanPham";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #eef2ff, #f8fafc);
+    }
+
+    .card {
+        border: none;
+        border-radius: 20px;
+    }
+
+    .card-header {
+        border-radius: 20px 20px 0 0;
+    }
+
+    .form-control, .form-select {
+        border-radius: 12px;
+    }
+
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 0 0.2rem rgba(99,102,241,.25);
+        }
+
+    .btn {
+        border-radius: 12px;
+        padding: 10px 18px;
+    }
+
+    .preview-img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 2px dashed #ddd;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+        transition: 0.2s;
+    }
+</style>
+
+<div class="container py-4 mt-2">
+    <div class="card shadow-lg">
+
+        <div class="card-header text-white bg-warning">
+            <h4 class="mb-0 fs-5">
+                <i class="bi bi-plus-circle"></i> Sửa sản phẩm
+            </h4>
+        </div>
+
+        <div class="card-body p-4">
+            <form action="/QLSP/SuaSanPham/" method="post" enctype="multipart/form-data">
+                <div class="row g-4">
+                    <div class="col-md-7">
+                        <input type="hidden" name="MaSanPham" value="@Model.MaSanPham"/>
+                        <div class="mb-3">
+                            <label class="form-label">Tên sản phẩm</label>
+                            <input type="text" name="TenSanPham" class="form-control" value="@Model.TenSanPham" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Giá</label>
+                                <input type="number" min="10000" name="GiaBan" value="@Model.GiaBan" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Giới tính</label>
+                                <select name="GioiTinh" class="form-select" required>
+                                    <option value="">Giới tính</option>
+                                    @foreach (var item in ViewBag.GioiTinh)
+                                    {
+                                        <option value="@item.MaGioiTinh" @(item.MaGioiTinh == Model.MaGioiTinh ?"selected":"")>@item.TenGioiTinh</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Danh mục</label>
+                                <select name="DanhMuc" class="form-select" required>
+                                    <option value="">Danh mục</option>
+                                    @foreach (var item in ViewBag.DanhMuc)
+                                    {
+                                        <option value="@item.MaDanhMuc" @(item.MaDanhMuc == Model.MaDanhMuc ? "selected":"")>@item.TenDanhMuc</option>
+                                    }
+                                    }
+                                </select>
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label">Thể thao</label>
+                                <select name="TheThao" class="form-select" required>
+                                    <option value="">Thể thao</option>
+                                    @foreach (var item in ViewBag.TheThao)
+                                    {
+                                        <option value="@item.MaTheThao" @(item.MaTheThao == Model.MaTheThao ? "selected":"")>@item.TenTheThao</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Mô tả</label>
+                            <textarea class="form-control" name="MoTa" rows="4" required>@Model.MoTaSanPham</textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-5">
+                        <div class="mb-3 text-center">
+                            <img id="preview" class="preview-img mb-2"
+                                 src="~/IMG/SanPham/@Model.AnhBia">
+
+                            <input type="file" class="form-control" name="AnhBia"
+                                   onchange="document.getElementById('preview').src = window.URL.createObjectURL(this.files[0])">
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <span class="small text-danger">@ViewBag.Error</span>
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-circle"></i> Sửa sản phẩm
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

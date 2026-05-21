@@ -1,0 +1,305 @@
+﻿@model IEnumerable<Web_TheThao.Models.Sale>
+@{
+    ViewBag.Title = "QuanLySale";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        background-color: #f8fafc;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .card-custom {
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        transition: all 0.3s ease;
+    }
+    .card-custom:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .table-container {
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .table thead th {
+        background-color: #f1f5f9;
+        color: #475569;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+        padding: 16px 20px;
+        border: none;
+        white-space: nowrap;
+    }
+
+    .table tbody tr {
+        transition: all 0.2s ease;
+    }
+    .table tbody tr:hover {
+        background-color: #f8fafc;
+    }
+
+    .badge-soft-success {
+        background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+        color: #059669;
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+    }
+
+    .status-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 6px;
+    }
+
+    @@media (max-width: 992px) {
+        .container.py-5 {
+            padding-top: 1.5rem !important;
+            padding-bottom: 1.5rem !important;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        h1 {
+            font-size: 1.75rem;
+        }
+        .btn.btn-primary {
+            width: 100%;
+            justify-content: center;
+        }
+        .row.g-4.mb-5 {
+            margin-bottom: 2rem !important;
+        }
+        .table thead th,
+        .table tbody td {
+            font-size: 0.875rem;
+            padding: 12px 10px;
+        }
+        .table-container {
+            border-radius: 16px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .d-flex.justify-content-between {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        .table th:nth-child(2),
+        .table td:nth-child(2) {  
+            display: none;
+        }
+        .badge {
+            font-size: 0.8rem;
+            padding: 5px 10px;
+        }
+        .status-dot {
+            width: 7px;
+            height: 7px;
+        }
+    }
+
+    .badge-applied {
+        display: inline-block;
+        margin: 2px 4px 2px 0;
+        font-size: 0.8rem;
+        padding: 5px 11px;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 6px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+</style>
+
+<div class="container py-4 py-md-5">
+    @if (TempData["SuccessXS"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <b>@TempData["SuccessXS"]</b>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="d-flex justify-content-between align-items-center mb-4 mb-md-5 flex-wrap gap-3 my-5">
+        <div>
+            <h1 class="fw-bold text-dark mb-1">Chiến dịch Ưu đãi</h1>
+            <p class="text-muted mb-0 fs-6">Quản lý các chương trình giảm giá và sản phẩm áp dụng</p>
+        </div>
+
+        <a href="/Sale/ThemSale/"
+           class="btn btn-primary px-5 py-2.5 rounded-3 shadow-sm d-flex align-items-center gap-2
+              text-nowrap">
+            <i class="bi bi-plus-lg"></i>
+            Tạo chương trình mới
+        </a>
+    </div>
+
+    <div class="row g-3 g-md-4 mb-5">
+        <div class="col-12 col-md-4">
+            <div class="bg-white p-4 card-custom h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="flex-shrink-0">
+                        <div class="bg-success bg-opacity-10 text-success rounded-3 p-3">
+                            <i class="bi bi-grid-fill fs-3"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-muted small mb-1">Tổng chương trình</p>
+                        <h2 class="fw-bold text-success mb-0">@ViewBag.TongSale</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="bg-white p-4 card-custom h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="flex-shrink-0">
+                        <div class="bg-warning bg-opacity-10 text-warning rounded-3 p-3">
+                            <i class="bi bi-play-fill fs-3"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-muted small mb-1">Đang diễn ra</p>
+                        <h2 class="fw-bold text-warning mb-0">@ViewBag.DienRa</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="bg-white p-4 card-custom h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="flex-shrink-0">
+                        <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-3">
+                            <i class="bi bi-check-circle-fill fs-3"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-muted small mb-1">Đã kết thúc</p>
+                        <h2 class="fw-bold text-dark mb-0">@ViewBag.KetThuc</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="bg-white shadow-sm table-container">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="px-3 px-md-4 py-4">Tên chương trình</th>
+                        <th class="text-center d-none d-md-table-cell">Mức giảm</th>
+                        <th class="text-center">Thời gian</th>
+                        <th class="d-none d-lg-table-cell">Đối tượng áp dụng</th>
+                        <th class="text-end pe-3 pe-md-4">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var sale in Model)
+                    {
+                        var now = DateTime.Now;
+                        var start = sale.NgayBatDau ?? DateTime.Now;
+                        var end = sale.NgayKetThuc ?? DateTime.Now;
+
+                        string status = start <= now && end >= now ? "Đang diễn ra" :
+                                       (start > now ? "Sắp diễn ra" : "Đã kết thúc");
+
+                        string statusClass = start <= now && end >= now ? "text-success" :
+                                            (start > now ? "text-warning" : "text-danger");
+
+                        bool isAll = sale.SanPham_Sale == null || !sale.SanPham_Sale.Any();
+
+                        <tr>
+                            <td class="px-3 px-md-4 py-4">
+                                <div class="d-flex flex-column">
+                                    <span class="fw-semibold fs-5 text-dark">@sale.TenChuongTrinh</span>
+                                    <small class="text-muted">ID: #@sale.MaSale</small>
+                                </div>
+                            </td>
+
+                            <td class="text-center d-none d-md-table-cell">
+                                <span class="badge badge-soft-success">@sale.GiaTriGiamPhanTram% OFF</span>
+                            </td>
+
+                            <td class="text-center">
+                                <div class="fw-medium small">
+                                    @start.ToString("dd/MM") → @end.ToString("dd/MM")
+                                </div>
+                                <div class="@statusClass small mt-1 fw-bold">
+                                    ● @status
+                                </div>
+                            </td>
+
+                            <td class="d-none d-lg-table-cell">
+                                <div style="max-height: 110px; overflow-y: auto;">
+                                    @foreach (var ss in sale.SanPham_Sale.Take(3))
+                                    {
+                                        if (ss.DanhMuc != null)
+                                        {
+                                            <span class="badge badge-applied bg-light text-dark border">@ss.DanhMuc.TenDanhMuc</span>
+                                        }
+                                        if (ss.TheThao != null)
+                                        {
+                                            <span class="badge badge-applied bg-light text-dark border">@ss.TheThao.TenTheThao</span>
+                                        }
+                                        if (ss.SanPham != null)
+                                        {
+                                            <span class="badge badge-applied bg-light text-dark border">@ss.SanPham.TenSanPham</span>
+                                        }
+                                        if (ss.GioiTinh != null)
+                                        {
+                                            <span class="badge badge-applied bg-light text-dark border">@ss.GioiTinh.TenGioiTinh</span>
+                                        }
+                                    }
+                                    @if (sale.SanPham_Sale.Count() > 3)
+                                    {
+                                        <span class="badge badge-applied bg-light text-muted">+@(sale.SanPham_Sale.Count() - 3)</span>
+                                    }
+                                </div>
+                            </td>
+
+                            <td class="text-end pe-3 pe-md-4">
+                                <div class="action-buttons">
+                                    <a href="@Url.Action("SuaSale","Sale", new { MaSale = sale.MaSale })"
+                                       class="btn btn-outline-warning btn-sm rounded-4" title="Chỉnh sửa">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <a href="@Url.Action("XoaSale","Sale", new { MaSale = sale.MaSale })"
+                                       class="btn btn-outline-danger btn-sm rounded-4" title="Xóa">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-inbox fs-1 mb-3 d-block"></i>
+            <p>Chưa có chương trình ưu đãi nào được tạo.</p>
+        </div>
+    }
+</div>

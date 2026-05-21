@@ -1,0 +1,33 @@
+﻿
+@{
+    ViewBag.Title = "SuaTheThao";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+
+<div class="container">
+    <h3 class="my-5">Sửa thông tin thể thao</h3>
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mt-5" role="alert">
+            <b>@ViewBag.Success</b>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    <form action="/QLTT/SuaTheThao/" method="post" enctype="multipart/form-data">
+        <label>Mã thể thao</label>
+        <input type="text" name="MaTheThao" class="form-control" value="@Model.MaTheThao" readonly />
+        <label>Tên thể thao</label>
+        <input type="text" name="TenTheThao" class="form-control" value="@Model.TenTheThao" required/>
+        <label>Ảnh thể thao</label>
+        <input type="file" name="AnhTheThao" class="form-control" value="@Model.AnhTheThao" />
+        <label>Nổi bật</label>
+        <select name="NoiBat" class="form-select">
+            <option value="1" @(Model.NoiBat == 1 ? "selected" : "")>Có</option>
+            <option value="0" @(Model.NoiBat == 0 ? "selected" : "")>Không</option>
+        </select>
+        <span class="text-danger fs7 my-2">@ViewBag.Error</span><br />
+        <button type="submit" class="btn btn-primary mt-3">Cập nhật</button>
+        <a href="/Admin/QuanLyTheThao/" class="btn btn-secondary mt-3">Quay lại</a>
+    </form>
+</div>

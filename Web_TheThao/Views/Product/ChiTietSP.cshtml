@@ -1,0 +1,518 @@
+﻿@{
+    ViewBag.Title = "ChiTietSP";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@model Web_TheThao.Models.ChiTietSanPham
+
+<style>
+    #mainImg {
+        transition: 0.3s;
+    }
+
+    #mainImg:hover {
+        transform: scale(1.03);
+    }
+
+    .thumb-img {
+        transition: 0.2s;
+        opacity: 0.7;
+    }
+
+    .thumb-img:hover {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+
+    .thumb-img.border-danger {
+        opacity: 1;
+    }
+
+    .option-box input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .option-box label {
+        margin-right: 6px;
+    }
+
+    .option-box span {
+        display: inline-block;
+        padding: 6px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .option-box input[type="radio"]:checked + span {
+        border: 2px solid red;
+        color: red;
+        font-weight: bold;
+    }
+
+    .option-box input[type="radio"]:disabled + span {
+        background: #eee;
+        color: #aaa;
+        cursor: not-allowed;
+    }
+
+    .input-group button {
+        width: 40px;
+    }
+
+    .btn {
+        border-radius: 8px;
+    }
+</style>
+
+<div class="container mt-4">
+    <div id="alert-container">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show shadow-sm">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show shadow-sm">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+    </div>
+    <div class="row">
+        <div class="col-md-5">
+
+            <img id="mainImg"
+                 src="@Url.Content("~/IMG/SanPham/" + Model.SanPham.AnhBia)"
+                 class="img-fluid rounded border w-75 shadow-sm"
+                 style="height:400px; object-fit:cover;" />
+
+            <div class="d-flex flex-wrap gap-2 mt-2">
+
+                @{
+                    var urlBia = Url.Content("~/IMG/SanPham/" + Model.SanPham.AnhBia);
+                }
+
+                <img src="@urlBia"
+                     class="img-thumbnail thumb-img border border-danger"
+                     style="width:70px; height:70px; object-fit:cover; cursor:pointer;"
+                     onclick="setImg('@urlBia', this)" />
+
+                @if (Model.Anhs != null && Model.Anhs.Any())
+                {
+                    foreach (var img in Model.Anhs)
+                    {
+                        var url = Url.Content("~/IMG/SanPham/" + img.TenFileAnh);
+
+                        <img src="@url"
+                             class="img-thumbnail thumb-img shadow-sm"
+                             style="width:70px; height:70px; object-fit:cover; cursor:pointer;"
+                             onclick="setImg('@url', this)" />
+                    }
+                }
+            </div>
+        </div>
+
+        <div class="col-md-7">
+
+            <h3>@Model.SanPham.TenSanPham</h3>
+
+            @if (Model.PhanTramGiam != null)
+            {
+                <span class="badge bg-danger mb-2">
+                    Giảm @Model.PhanTramGiam%
+                </span>
+            }
+
+            @if (Model.PhanTramGiam != null)
+            {
+                <h4>
+                    <span class="text-muted text-decoration-line-through me-2">
+                        @(Model.SanPham.GiaBan?.ToString("N0")) ₫
+                    </span>
+                    <span class="text-danger fw-bold">
+                        @(Model.GiaSauGiam?.ToString("N0")) ₫
+                    </span>
+                </h4>
+            }
+            else
+            {
+                <h4 class="text-danger">
+                    @(Model.SanPham.GiaBan?.ToString("N0")) ₫
+                </h4>
+            }
+
+            <p>@Model.SanPham.MoTaSanPham</p>
+
+            <form method="post" id="cartForm">
+                <input type="hidden" name="MaSanPham" value="@Model.SanPham.MaSanPham" />
+                <input type="hidden" name="MaBienThe" id="MaBienThe" />
+
+                @if (!Model.LaDungCu)
+                {
+                    <h5>Chọn size:</h5>
+                    <div class="mb-3 option-box">
+                        @foreach (var size in Model.Sizes)
+                        {
+                            bool dis = !Model.BienThes.Any(x => x.MaSize == size.MaSize && x.SoLuongTon > 0);
+
+                            <label>
+                                <input type="radio" name="MaSize" value="@size.MaSize" @(dis ? "disabled" : "") required />
+                                <span>@size.TenSize</span>
+                            </label>
+                        }
+                    </div>
+                }
+
+                <h5>Chọn màu:</h5>
+                <div class="mb-3 option-box">
+                    @foreach (var color in Model.Colors)
+                    {
+                        bool dis = !Model.BienThes.Any(x => x.MaMau == color.MaMau && x.SoLuongTon > 0);
+
+                        <label>
+                            <input type="radio" name="MaMau" value="@color.MaMau" @(dis ? "disabled" : "") required />
+                            <span>@color.TenMau</span>
+                        </label>
+                    }
+                </div>
+
+                <div id="stockInfo" class="text-danger mb-2"></div>
+
+                <div class="mb-3">
+                    <div class="input-group shadow-sm" style="width:140px;">
+                        <button type="button" class="btn btn-outline-secondary" onclick="giam()">-</button>
+                        <input type="number" id="qty" name="SoLuong" value="1" min="1" class="form-control text-center">
+                        <button type="button" class="btn btn-outline-secondary" onclick="tang()">+</button>
+                    </div>
+                </div>
+
+                <button type="submit"
+                        id="btnAddToCart"
+                        formaction="@Url.Action("ThemVaoGioHang","Order")"
+                        class="btn btn-outline-primary me-2" disabled>
+                    🛒 Thêm vào giỏ hàng
+                </button>
+
+                <button type="submit"
+                        id="btnBuyNow"
+                        formaction="@Url.Action("MuaNgay","Order")"
+                        class="btn btn-outline-danger" disabled>
+                    ⚡ Mua ngay
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="container-sm mt-5 pt-5">
+    <div class="border-top pt-4 px-2">
+        <h4 class="fw-bold mb-4 d-flex align-items-center">
+            <i class="bi bi-star-fill text-warning me-2"></i>
+            Đánh giá từ khách hàng
+            <span class="badge bg-warning text-dark ms-3">
+                @(Model.Reviews != null ? Model.Reviews.Count : 0)
+            </span>
+        </h4>
+
+        <div class="reviews-list">
+            @{
+                var reviews = Model.Reviews ?? new List<Web_TheThao.Models.DanhGia>();
+                int index = 0;
+            }
+
+            @if (reviews.Any())
+            {
+                foreach (var review in reviews)
+                {
+                    <div class="card mb-4 shadow-sm border-0 review-item @(index >= 2 ? "d-none" : "")">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-light rounded-circle d-flex align-items-center justify-content-center me-3"
+                                         style="width: 48px; height: 48px; overflow: hidden; flex-shrink: 0;">
+
+                                        @if (!string.IsNullOrEmpty(review.TaiKhoan.AnhDaiDien))
+                                        {
+                                            <img src="~/IMG/TaiKhoan/@review.TaiKhoan.AnhDaiDien"
+                                                 alt="@review.TaiKhoan.TenNguoiDung"
+                                                 style="width: 100%; height: 100%; object-fit: cover;" />
+                                        }
+                                        else
+                                        {
+                                            <i class="bi bi-person-circle fs-3 text-secondary"></i>
+                                        }
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0 fw-semibold">@review.TaiKhoan.TenNguoiDung</h6>
+                                        <small class="text-muted">
+                                            @(review.NgayDanhGia?.ToString("dd/MM/yyyy") ?? "")
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <div class="text-warning fs-5">
+                                    @for (int i = 1; i <= (int)review.SoDiem; i++)
+                                    {
+                                        <i class="bi bi-star-fill"></i>
+                                    }
+                                    @for (int i = (int)review.SoDiem + 1; i <= 5; i++)
+                                    {
+                                        <i class="bi bi-star"></i>
+                                    }
+                                </div>
+                            </div>
+
+                            <p class="mb-0">@review.NoiDungDanhGia</p>
+                        </div>
+                    </div>
+                    index++;
+                }
+
+                if (reviews.Count > 2)
+                {
+                    <div class="text-center mt-3">
+                        <button id="btnToggleReview" class="btn btn-outline-light text-primary">
+                            Xem thêm <i class="bi bi-chevron-down"></i>
+                        </button>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="alert alert-light text-center py-5 border">
+                    <i class="bi bi-chat-square-text fs-1 text-muted mb-3 d-block"></i>
+                    <p class="text-muted mb-0">Chưa có đánh giá nào cho sản phẩm này.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    var bienThes = @Html.Raw(Json.Encode(Model.BienThes));
+    var currentStock = 0;
+
+    function getVal(name) {
+    let el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? parseInt(el.value) : null;
+}
+
+    function setImg(url, el) {
+    var mainImg = document.getElementById("mainImg");
+    if (!mainImg) return;
+
+    mainImg.style.opacity = 0;
+    setTimeout(() => {
+        mainImg.src = url;
+        mainImg.style.opacity = 1;
+    }, 100);
+
+    document.querySelectorAll(".thumb-img").forEach(x => {
+        x.classList.remove("border-danger", "border-3");
+    });
+    el.classList.add("border-danger", "border-3");
+}
+
+    function updateOptions() {
+    let size = getVal("MaSize");
+    let mau = getVal("MaMau");
+    let qtyInput = document.getElementById("qty");
+    let btnPlus = document.querySelector(".btn-outline-secondary:last-child");
+    let stockText = "";
+    let found = null;
+    let isDungCu = @Model.LaDungCu.ToString().ToLower();
+
+        if (isDungCu) {
+            if (mau != null) {
+                let found = bienThes.find(x => x.MaMau == mau && x.SoLuongTon > 0);
+                if (found) {
+                    currentStock = found.SoLuongTon;
+                    document.getElementById("MaBienThe").value = found.MaBienThe;
+                    stockText = "Còn " + currentStock + " sản phẩm";
+                } else {
+                    currentStock = 0;
+                    document.getElementById("MaBienThe").value = "";
+                    stockText = "Hết hàng";
+                }
+            }
+    } else {
+        if (size != null && mau != null) {
+            found = bienThes.find(x => x.MaSize == size && x.MaMau == mau && x.SoLuongTon > 0);
+            if (found) {
+                currentStock = found.SoLuongTon;
+                document.getElementById("MaBienThe").value = found.MaBienThe;
+                stockText = "Còn " + currentStock + " sản phẩm";
+            } else {
+                currentStock = 0;
+                stockText = "Hết hàng";
+            }
+        } else if (size != null) {
+            let list = bienThes.filter(x => x.MaSize == size && x.SoLuongTon > 0);
+            currentStock = list.reduce((sum, x) => sum + x.SoLuongTon, 0);
+            document.getElementById("MaBienThe").value = "";
+            stockText = currentStock > 0 ? "Tổng: " + currentStock + " sản phẩm" : "Hết hàng";
+        } else {
+            currentStock = 0;
+            document.getElementById("MaBienThe").value = "";
+            stockText = "";
+        }
+    }
+
+    document.getElementById("stockInfo").innerHTML = stockText;
+
+    if (parseInt(qtyInput.value) > currentStock && currentStock > 0) {
+        qtyInput.value = currentStock;
+    }
+    btnPlus.disabled = (currentStock == 0 || parseInt(qtyInput.value) >= currentStock);
+}
+
+    function updateSizeAvailability() {
+    let mau = getVal("MaMau");
+    document.querySelectorAll('input[name="MaSize"]').forEach(el => {
+        let size = parseInt(el.value);
+        let ok = bienThes.some(x => x.MaSize == size && x.SoLuongTon > 0 && (mau == null || x.MaMau == mau));
+        el.disabled = !ok;
+        if (!ok && el.checked) el.checked = false;
+    });
+}
+
+    function updateColorAvailability() {
+    let size = getVal("MaSize");
+    document.querySelectorAll('input[name="MaMau"]').forEach(el => {
+        let mau = parseInt(el.value);
+        let ok = bienThes.some(x => x.MaMau == mau && x.SoLuongTon > 0 && (size == null || x.MaSize == size));
+        el.disabled = !ok;
+        if (!ok && el.checked) el.checked = false;
+    });
+}
+
+    function tang() {
+    let q = document.getElementById("qty");
+    let val = parseInt(q.value) || 0;
+    if (currentStock > 0 && val < currentStock) {
+        q.value = val + 1;
+    }
+    checkQty();
+}
+
+    function giam() {
+    let q = document.getElementById("qty");
+    let val = parseInt(q.value) || 1;
+    if (val > 1) {
+        q.value = val - 1;
+    }
+    checkQty();
+}
+
+    function checkQty() {
+    let q = document.getElementById("qty");
+    let btnPlus = document.querySelector(".btn-outline-secondary:last-child");
+    let stockInfo = document.getElementById("stockInfo");
+    let value = parseInt(q.value);
+
+    if (isNaN(value) || value < 1) {
+        q.value = 1;
+        value = 1;
+    }
+
+    if (currentStock > 0 && value > currentStock) {
+        q.value = currentStock;
+        value = currentStock;
+    } else if (currentStock > 0) {
+        stockInfo.style.color = "black";
+        stockInfo.innerHTML = "Còn " + currentStock + " sản phẩm";
+    }
+    btnPlus.disabled = (currentStock <= 0 || value >= currentStock);
+    }
+
+    function validateSelection() {
+        let sizeSelected = getVal("MaSize");
+        let mauSelected = getVal("MaMau");
+        let isDungCu = @Model.LaDungCu.ToString().ToLower();
+
+        let btnAdd = document.getElementById("btnAddToCart");
+        let btnBuy = document.getElementById("btnBuyNow");
+
+        let isValid = isDungCu ? (mauSelected !== null) : (sizeSelected !== null && mauSelected !== null);
+
+        if (isValid && currentStock > 0) {
+            btnAdd.disabled = false;
+            btnBuy.disabled = false;
+        } else {
+            btnAdd.disabled = true;
+            btnBuy.disabled = true;
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+    let qtyInput = document.getElementById("qty");
+
+    qtyInput.addEventListener("input", checkQty);
+    qtyInput.addEventListener("change", checkQty);
+    qtyInput.addEventListener("blur", checkQty);
+
+    document.querySelectorAll('input[name="MaSize"]').forEach(e => {
+        e.addEventListener("change", function () {
+            updateColorAvailability();
+            updateOptions();
+            validateSelection();
+        });
+    });
+
+    document.querySelectorAll('input[name="MaMau"]').forEach(e => {
+        e.addEventListener("change", function () {
+            updateSizeAvailability();
+            updateOptions();
+            validateSelection();
+        });
+        validateSelection();
+    });
+
+    document.getElementById("cartForm").addEventListener("submit", function (e) {
+    let size = document.querySelector('input[name="MaSize"]:checked');
+    let mau = document.querySelector('input[name="MaMau"]:checked');
+
+    let isDungCu = @Model.LaDungCu.ToString().ToLower();
+
+    if (!isDungCu && !size) {
+        alert("Vui lòng chọn size!");
+        e.preventDefault();
+        return;
+    }
+
+    if (!mau) {
+        alert("Vui lòng chọn màu!");
+        e.preventDefault();
+        return;
+    }
+    });
+
+    setTimeout(function () {
+        $('.alert').fadeOut('slow');
+    }, 1000);
+
+    updateColorAvailability();
+    updateSizeAvailability();
+    updateOptions();
+    checkQty();
+    });
+
+    window.onpageshow = function (event) {
+    if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
+        var container = document.getElementById("alert-container");
+        if (container) {
+            container.innerHTML = "";
+        }
+    }
+};
+</script>

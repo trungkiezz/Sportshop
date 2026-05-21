@@ -1,0 +1,30 @@
+﻿
+@{
+    ViewBag.Title = "SuaDanhMuc";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container">
+    <h3 class="my-5">Sửa thông tin danh mục</h3>
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mt-5" role="alert">
+            <b>@ViewBag.Success</b>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+<form action="/QLDM/SuaDanhMuc/" method="post" enctype="multipart/form-data">
+    <label>Mã danh mục</label>
+    <input type="text" name="MaDanhMuc" class="form-control" value="@Model.MaDanhMuc" readonly />
+    <label>Tên danh mục</label>
+    <input type="text" name="TenDanhMuc" class="form-control" value="@Model.TenDanhMuc" required/>
+    <label>Mô tả danh mục</label>
+    <input type="text" name="MoTa" class="form-control" value="@Model.MoTa" required/>
+    <label>Ảnh danh mục</label>
+    <input type="file" name="AnhDanhMuc" class="form-control" value="@Model.AnhDanhMuc"/>
+    <span class="text-danger fs7 my-2">@ViewBag.Error</span><br />
+    <button type="submit" class="btn btn-primary mt-3">Cập nhật</button>
+    <a href="/Admin/QuanLyDanhMuc/" class="btn btn-secondary mt-3">Quay lại</a>
+</form>
+</div>
+

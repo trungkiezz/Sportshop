@@ -1,0 +1,457 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SportShop</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="~/IMG/favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <style>
+        :root {
+            --primary-black: #000;
+            --primary-white: #fff;
+            --primary-red: #e63e30;
+            --gray-light: #f5f5f5;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui;
+        }
+
+        .navbar-custom {
+            background: #fff;
+            height: 70px;
+            border-bottom: 2px solid #ccc;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-custom.shrink {
+            height: 55px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .logo-img {
+            height: 50px;
+            transition: 0.3s;
+        }
+
+        .navbar-custom.shrink .logo-img {
+            height: 38px;
+        }
+
+        .nav-link-custom {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: black !important;
+            margin: 0 1rem;
+            text-decoration: none !important;
+            position: relative;
+        }
+
+        .nav-link-custom:hover,
+        .nav-link-custom.active {
+            color: var(--primary-red) !important;
+        }
+
+        .nav-link-custom::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0%;
+            height: 2px;
+            background: var(--primary-red);
+            transition: 0.3s;
+        }
+
+        .nav-link-custom:hover::after {
+            width: 100%;
+        }
+
+        .dropdown:hover > .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-toggle::after {
+            display: none !important;
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            border-radius: 8px;
+        }
+
+        .dropdown-item {
+            display: inline-block;
+            position: relative;
+            padding: 8px 0;
+            margin: 0;
+            color: #000;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .dropdown-item:hover {
+            background: transparent !important;
+            color: var(--primary-red) !important;
+        }
+
+        .dropdown-item::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 2px;
+            width: 0;
+            height: 2px;
+            background: var(--primary-red);
+            transition: width 0.3s ease;
+        }
+
+        .dropdown-item:hover::after {
+            width: 50%;
+        }
+
+        @@media (max-width: 991px) {
+            .dropdown-toggle::after {
+                display: inline-block !important;
+                margin-left: 6px;
+                transition: 0.3s;
+            }
+
+            .dropdown:focus-within .dropdown-toggle::after {
+                transform: rotate(180deg);
+            }
+
+            .dropdown-menu {
+                display: none;
+            }
+
+            .dropdown:focus-within > .dropdown-menu {
+                display: block;
+            }
+            .logo-img {
+                height: 40px;
+                transition: 0.3s;
+            }
+
+            .mobile-menu {
+                background: #fff;
+                padding: 15px;
+                border-radius: 12px;
+                margin-top: 10px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-link-custom {
+                color: #000 !important;
+                padding: 10px 0;
+                display: block;
+            }
+
+            .search-box {
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            .search-input {
+                width: 100%;
+            }
+        }
+
+
+        .search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        .search-input {
+            padding-right: 50px;
+            border-radius: 20px;
+        }
+
+        .search-btn i {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .search-btn:hover i {
+            color: #e63e30;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: black;
+            color: white;
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        main {
+            margin-top: 110px;
+            background: #fafafa;
+        }
+
+        .footer-custom {
+            background: #fff;
+            color: #333;
+            padding: 2rem 1rem;
+            text-align: left;
+            border-top: 1px solid #eaeaea;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+        }
+
+            .footer-custom .text-secondary {
+                color: #666 !important;
+            }
+
+            .footer-custom h3,
+            .footer-custom h5 {
+                color: #000;
+                min-height: 48px;
+            }
+
+            .footer-custom .row {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+                .footer-custom .row > div {
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: flex-start;
+                    gap: 10px;
+                }
+
+            .footer-custom p {
+                line-height: 1.6;
+            }
+
+            .footer-custom ul li {
+                margin-bottom: 6px;
+            }
+            .footer-custom .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .footer-custom .col-md-3.text-center {
+                text-align: left !important;
+            }
+
+            .footer-custom .d-flex {
+                align-items: center;
+            }
+
+            .footer-custom a:hover {
+                color: #dc2626 !important;
+                transition: 0.2s;
+            }
+
+            .navbar-custom {
+                transition: all 0.3s ease;
+            }
+
+        #btn-back-to-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            display: none;
+            z-index: 9999;
+            width: 50px;
+            height: 50px;
+            padding: 0;
+            line-height: 50px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        #btn-back-to-top:hover {
+            transform: scale(1.1);
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top py-2" id="navbar">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="/Home/Home/">
+                <img src="~/IMG/logo.jpg" class="logo-img">
+            </a>
+
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse mobile-menu" id="nav">
+                <ul class="navbar-nav mx-auto fs-5">
+
+                    <li class="nav-item">
+                        <a class="nav-link-custom" href="/Home/Home">Trang Chủ</a>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a class="nav-link-custom" href="/Product/DanhSachSP">Sản Phẩm</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link-custom" href="/Sale/DanhSachSale/">Khuyến Mại</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link-custom" href="#cuoi">Liên Hệ</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center">
+
+                    <form method="get" action="/Product/DanhSachSP" class="me-3">
+                        <div class="search-box position-relative">
+                            <button type="submit" class="search-btn">
+                                <i class="bi bi-search"></i>
+                            </button>
+
+                            <input type="text"
+                                   name="timkiem"
+                                   value="@ViewBag.KeyTimKiem"
+                                   class="form-control search-input"
+                                   placeholder="Tìm kiếm...">
+                        </div>
+                    </form>
+
+                    @if (Session["Avt"] == null)
+                    {
+
+                        <a href="/Account/SignIn/" class="link-dark"><i class="bi bi-person mx-2 fs-5"></i></a>
+                    }
+                    else
+                    {
+                        <a href="/Account/ProfileAcc/" class="fs-5"><img src="~/IMG/TaiKhoan/@Session["Avt"]" class="rounded rounded-4 rounded-circle mx-2" style="width:32px; height:32px; object-fit:cover;"></a>
+                    }
+
+                <div class="position-relative mx-2">
+                    @if (Session["MaTK"] != null)
+                    {
+
+
+                        <a href="/GioHang/GioHang/" class="text-dark">
+                            <i class="bi bi-bag fs-5"></i>
+                            <span class="cart-badge bg-danger">@Session["GioHang"]</span>
+                        </a>
+                    }
+                    else
+                    {
+                        <a href="/Account/SignIn/" class="text-dark">
+                            <i class="bi bi-bag fs-5"></i>
+                            <span class="cart-badge bg-danger">0</span>
+                        </a>
+                    }
+                </div>
+
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-fill pb-5 pb-lg-6 pt-4">
+        @RenderBody()
+    </main>
+    <button type="button" class="btn btn-primary btn-lg rounded-circle shadow" id="btn-back-to-top">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <footer class="footer-custom border-top">
+        <div id="cuoi" class="container py-5" style="padding: 3em 0 !important;">
+            <div class="row">
+                <div class="col-md-4 p-4">
+                    <h3 class="text-dark mb-4 fw-bold"><i></i> SPORT</h3>
+                    <p class="text-secondary mb-3 fs-7 text-justify">
+                        Nơi hội tụ đam mê thể thao và phong cách sống năng động. Chúng tôi cam kết mang đến những sản phẩm chất lượng, giúp bạn tự tin bứt phá trong mọi hành trình. Đồng hành cùng bạn trên con đường chinh phục sức khỏe và thành công.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-secondary rounded-4 px-3"><i class="bi bi-share text-white"></i></button>
+                        <button class="btn btn-secondary rounded-4 px-3"><i class="bi bi-mailbox-flag text-white"></i></button>
+                    </div>
+                </div>
+
+                <div class="col-md-3 p-4">
+                    <h5 class="text-dark mb-4 fw-bold">Thông tin</h5>
+                    <ul class="list-unstyled lh-lg">
+                        <li><a href="#" class="text-secondary text-decoration-none">Về chúng tôi</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Điều khoản và chính sách</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Liên hệ</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-2 p-4">
+                    <h5 class="text-dark mb-4 fw-bold">Khám phá</h5>
+                    <ul class="list-unstyled lh-lg">
+                        <li><a href="/Home/Home" class="text-secondary text-decoration-none">Trang chủ</a></li>
+                        <li><a href="/Product/DanhSachSP" class="text-secondary text-decoration-none">Sản phẩm</a></li>
+                        <li><a href="#cuoi" class="text-secondary text-decoration-none">Liên hệ</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3 p-4 text-center">
+                    <h5 class="text-dark mb-4 fw-bold">Theo dõi chúng tôi</h5>
+                    <div class="d-flex gap-2">
+                        <a href="https://web.facebook.com/sown.231205?locale=vi_VN" class="btn btn-secondary rounded-4"><i class="bi bi-facebook"></i></a>
+                        <a href="https://www.instagram.com/d_sown5/?next=%2F" class="btn btn-secondary rounded-4"><i class="bi bi-instagram"></i></a>
+                        <a href="https://github.com/Sown231205" class="btn btn-secondary rounded-4"><i class="bi bi-github"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="text-secondary mt-4">
+            <div class="text-center text-secondary small">
+                © @DateTime.Now.Year Sport Shop. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let mybutton = document.getElementById("btn-back-to-top");
+
+
+            window.onscroll = function () {
+                scrollFunction();
+            };
+
+            function scrollFunction() {
+                if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                    mybutton.style.display = "block";
+                } else {
+                    mybutton.style.display = "none";
+                }
+            }
+
+
+            mybutton.addEventListener("click", backToTop);
+
+            function backToTop() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

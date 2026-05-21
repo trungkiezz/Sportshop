@@ -1,0 +1,63 @@
+﻿@model Web_TheThao.Models.TaiKhoan
+@{ 
+    ViewBag.Title = "ProfileAcc";
+    Layout = "~/Views/Shared/_LayoutProfile.cshtml";
+}
+
+<form action="/Account/SuaThongTin/" method="post" class="row align-items-start" enctype="multipart/form-data">
+
+    @if (TempData["SuccessDH"] != null)
+    {
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <b>@TempData["SuccessDH"]</b>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    <div class="col-md-6 col-lg-7">
+        <div class="p-2 border-end">
+            <h5 class="mb-2 p-2 border-bottom fw-bold text-primary">Hồ sơ của tôi</h5>
+            <span class="fs-6 text-muted">Quản lý thông tin hồ sơ để bảo mật tài khoản.</span>
+
+            <div class="mb-3 mt-4">
+                <input type="hidden" name="MaTaiKhoan" value="@Model.MaTaiKhoan" />
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Họ tên</label>
+                    <input type="text" class="form-control form-control-lg fs-6" name="HoTen" value="@Model.TenNguoiDung" required/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Email</label>
+                    <input type="email" class="form-control form-control-lg fs-6" name="Email" value="@Model.Email" readonly/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Địa chỉ</label>
+                    <input type="text" class="form-control form-control-lg fs-6" name="DiaChi" value="@Model.DiaChi" required/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Số điện thoại</label>
+                    <input type="tel" class="form-control form-control-lg fs-6" name="SoDienThoai" value="@Model.SoDienThoai" required/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Ngày sinh</label>
+                    <input type="date" class="form-control form-control-lg fs-6" name="NgaySinh" value="@(Model.NgaySinh?.ToString("yyyy-MM-dd") ?? "")" required/>
+                </div>
+            </div>
+            <span class="text-danger d-block">@ViewBag.Errorr</span>
+            <div class="text-end mt-4">
+                <button type="submit" class="btn btn-primary p-2 btn-lg shadow fs-6">Lưu thay đổi</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-5 d-flex justify-content-center pt-5">
+        <div class="text-center w-100">
+            <div class="ratio ratio-1x1 mx-auto mb-4 shadow-lg rounded-circle border border-5 border-white"
+                 style="max-width: 500px; width: 100%;">
+                <img src="~/IMG/TaiKhoan/@Model.AnhDaiDien"
+                     class="rounded-circle object-fit-cover"
+                     alt="Ảnh đại diện" />
+            </div>
+            <input type="file" name="AnhDaiDien" class="form-control btn btn-outline-secondary" />
+        </div>
+    </div>
+</form>
+

@@ -1,0 +1,274 @@
+﻿@model Web_TheThao.Models.SuaSaleModel
+
+@{
+    ViewBag.Title = "SuaSale";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    :root {
+        --bg-admin: #f6f8fb;
+        --primary-dark: #1a1a1a;
+        --border-color: #e3e8ee;
+        --radius-lg: 14px;
+        --radius-md: 10px;
+    }
+
+    .admin-wrapper {
+        background-color: var(--bg-admin);
+        min-height: 100vh;
+        padding: 20px 0;
+    }
+
+    .card-custom {
+        background: #fff;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        padding: 24px;
+        margin-bottom: 24px;
+    }
+
+    .section-title {
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-bottom: 20px;
+        color: #111;
+    }
+
+    .form-control, .form-select {
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-color);
+        padding: 10px 14px;
+    }
+
+        .form-control:focus {
+            border-color: #a5b4fc;
+            box-shadow: 0 0 0 4px rgba(165, 180, 252, 0.15);
+        }
+
+    .btn-primary-dark {
+        background: var(--primary-dark);
+        color: #fff;
+        border-radius: var(--radius-md);
+        padding: 10px 24px;
+        border: none;
+    }
+
+    .btn-secondary-light {
+        background: #fff;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        padding: 10px 20px;
+    }
+
+    .badge-status {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: #ecfdf5;
+        color: #059669;
+    }
+</style>
+
+<div class="admin-wrapper mt-3 my-5 mt-5">
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <b>@ViewBag.Success</b>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    <form action="/Sale/SuaSale" method="post" class="container" style="max-width: 1000px;">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="d-flex align-items-center">
+                <a href="/Admin/QuanLySale/" class="btn btn-secondary-light me-3"><i class="bi bi-arrow-left"></i></a>
+                <div>
+                    <h2 class="h4 mb-0 fw-bold">Sửa chương trình ưu đãi</h2>
+                    <small class="text-muted">Thiết lập thông tin và phạm vi áp dụng</small>
+                </div>
+            </div>
+            <div class="d-flex flex-column gap-2">
+                <a href="/Sale/SuaSale/" class="btn btn-secondary-light">Hủy</a>
+                <button type="submit" class="btn btn-primary-dark">Lưu</button>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card-custom">
+                    <div class="section-title"><i class="bi bi-tag me-2"></i>Thông tin cơ bản</div>
+                    <input type="hidden" name="MaSale" value="@Model.Sale.MaSale" />
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Tên chương trình</label>
+                        <input type="text" class="form-control" name="TenChuongTrinh" value="@Model.Sale.TenChuongTrinh" placeholder="Nhập tên sale..." required>
+                    </div>
+                    <div class="row align-items-end">
+                        <div class="col-md-12">
+                            <label class="form-label-sm">Mức giảm</label>
+                            <div class="input-group">
+                                <input type="number" name="GiaTri" value="@Model.Sale.GiaTriGiamPhanTram" class="form-control form-control-minimal" min="1" max="99" required>
+                                <span class="input-group-text bg-white">%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="text-danger fs-6">@ViewBag.Error</span>
+                </div>
+
+                <div class="card-custom">
+                    <div class="section-title">
+                        <i class="bi bi-bullseye me-2"></i>Phạm vi áp dụng
+                    </div>
+
+                    <div id="customScope" class="ms-3 mt-2">
+
+                        <div class="form-check mb-2">
+                            <input class="form-check-input scope-item" type="checkbox" name="scope"  @(Model.SanPham_Sale.Any(x => x.MaDanhMuc != null) ? "checked" : "")>
+                            <label class="form-check-label">Theo danh mục</label>
+                            <select class="form-select scope-item mt-1" name="MaDanhMuc">
+                                <option value="">Danh mục</option>
+                                @foreach (var item in ViewBag.DanhMuc)
+                                {
+                                    <option value="@item.MaDanhMuc"
+                                            @(Model.SanPham_Sale.Any(x => x.MaDanhMuc == item.MaDanhMuc) ? "selected" : "")>
+                                        @item.TenDanhMuc
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="form-check mb-2">
+                            <input class="form-check-input scope-item" type="checkbox" name="scope"  @(Model.SanPham_Sale.Any(x => x.MaTheThao != null) ? "checked" : "")>
+                            <label class="form-check-label">Theo Thể thao</label>
+                            <select class="form-select scope-item mt-1" name="MaTheThao">
+                                <option value="">Thể thao</option>
+                                @foreach (var item in ViewBag.TheThao)
+                                {
+                                    <option value="@item.MaTheThao"
+                                            @(Model.SanPham_Sale.Any(x => x.MaTheThao == item.MaTheThao) ? "selected" : "")>
+                                        @item.TenTheThao
+                                    </option>
+
+                                }
+                            </select>
+                        </div>
+
+                        <div class="form-check mb-2">
+                            <input class="form-check-input scope-item" type="checkbox"
+                                   @(Model.SanPham_Sale.Any(x => x.MaGioiTinh != null) ? "checked" : "")>
+                            <label class="form-check-label">Theo Giới tính</label>
+                            <select class="form-select scope-item mt-1" name="MaGioiTinh">
+                                <option value="">Giới tính</option>
+                                @foreach (var item in ViewBag.GioiTinh)
+                                {
+                                    <option value="@item.MaGioiTinh"
+                                            @(Model.SanPham_Sale.Any(x => x.MaGioiTinh == item.MaGioiTinh) ? "selected" : "")>
+                                        @item.TenGioiTinh
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="pt-3 border-top mt-3">
+                            <label class="form-label small fw-bold">Chọn sản phẩm cụ thể</label>
+
+                            <div class="input-group mb-3">
+                                <button type="button" id="btnSearch" class="input-group-text bg-white">
+                                    <i class="bi bi-search"></i>
+                                </button>
+                                <input type="text" id="searchInput"
+                                       class="form-control border-start-0"
+                                       placeholder="Tìm sản phẩm...">
+                            </div>
+
+                            <div class="table-responsive" id="productTable">
+                                <table class="table align-middle" style="font-size: 0.9rem;">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th width="30"></th>
+                                            <th>Sản phẩm</th>
+                                            <th>Giá gốc</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="productBody">
+                                        @{
+                                            var selectedProducts = Model.SanPham_Sale
+                                                .Where(x => x.MaSanPham != null)
+                                                .Select(x => x.MaSanPham)
+                                                .ToList();
+                                        }
+                                        @foreach (var item in ViewBag.SanPham)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <input type="checkbox"
+                                                           name="MaSanPham"
+                                                           value="@item.MaSanPham"
+                                                           class="form-check-input"
+                                                           @(selectedProducts.Contains(item.MaSanPham) ? "checked" : "")>
+                                                </td>
+                                                <td class="product-name">@item.TenSanPham</td>
+                                                <td>@String.Format("{0:N0} đ", item.GiaBan)</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card-custom">
+                    <div class="section-title"><i class="bi bi-clock me-2"></i>Thời gian</div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Ngày bắt đầu</label>
+                        <input type="date" value="@(Model.Sale.NgayBatDau?.ToString("yyyy-MM-dd") ?? "")" name="NgayBatDau" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Ngày kết thúc</label>
+                        <input type="date" name="NgayKetThuc" value="@(Model.Sale.NgayKetThuc?.ToString("yyyy-MM-dd") ?? "")" class="form-control" required>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const input = document.getElementById("searchInput");
+        const btn = document.getElementById("btnSearch");
+        const rows = document.querySelectorAll("#productBody tr");
+
+        function searchProduct() {
+            const keyword = input.value.toLowerCase().trim();
+
+            rows.forEach(row => {
+                const name = row.querySelector(".product-name").innerText.toLowerCase();
+
+                if (name.includes(keyword)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        }
+
+
+        btn.addEventListener("click", searchProduct);
+
+
+        input.addEventListener("keyup", searchProduct);
+
+    });
+</script>

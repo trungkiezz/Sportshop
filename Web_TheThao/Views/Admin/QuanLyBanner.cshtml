@@ -1,0 +1,169 @@
+﻿
+@{
+    ViewBag.Title = "QuanLyBanner";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<style>
+    .pagination-box {
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+        padding: 14px 20px;
+    }
+
+    .btn-custom {
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-size: 14px;
+        min-width: 42px;
+    }
+</style>
+<div class="container background mt-2">
+    <h2 class="bg-white text-center p-4 rounded-2"><i class="bi bi-image"></i> Quản lý banner</h2>
+    @if (TempData["ThemBn"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>@TempData["ThemBn"]</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["XoaBn"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>@TempData["XoaBn"]</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["SuaBn"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>@TempData["SuaBn"]</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["AnBn"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>@TempData["AnBn"]</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["HienBn"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>@TempData["HienBn"]</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    <div class="bg-white mt-2 p-4 rounded-2">
+        <h4>Thêm banner mới</h4>
+        <form action="/Banner/ThemBanner/" method="post" enctype="multipart/form-data">
+            <div>
+                <label>Ảnh banner</label>
+                <input type="file" class="form-control mb-2" name="AnhBanner" />
+            </div>
+            <div>
+                <b class="text-danger fw-semibold w-100 d-block">@TempData["Error"]</b>
+                <button type="submit" class="btn btn-outline-success mt-3">Thêm</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="row g-4 bg-white mt-2 p-4 rounded-2">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+
+                    <img src="~/IMG/Banner/@item.TenAnhBanner"
+                         class="card-img-top"
+                         style="height: 300px; object-fit: cover;">
+
+                    <div class="card-body">
+                        <p class="text-muted mb-3">Mã: @item.MaBanner</p>
+
+                        <div class="d-flex justify-content-center flex-column">
+
+                            <form action="/Banner/SuaBanner" method="post" enctype="multipart/form-data" class="input-group">
+                                <input type="file" class="form-control" name="TenAnhBanner" />
+                                <button type="submit" class="btn btn-outline-warning btn-sm input-group-text">
+                                    <i class="bi bi-pencil"></i> Sửa
+                                </button>
+                                <input type="hidden" name="MaBanner" value="@item.MaBanner" />
+                            </form>
+
+                            <div class="d-flex justify-content-between my-4">
+                                @if (item.An == 0)
+                                {
+                                    <form action="/Banner/AnBanner" method="post">
+                                        <input type="hidden" name="MaBanner" value="@item.MaBanner" />
+                                        <button type="submit" class="btn btn-outline-secondary btn-sm">
+                                            <i class="bi bi-eye"></i> Ẩn
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form action="/Banner/HienBanner" method="post">
+                                        <input type="hidden" name="MaBanner" value="@item.MaBanner" />
+                                        <button type="submit" class="btn btn-outline-success btn-sm">
+                                            <i class="bi bi-eye"></i> Hiện
+                                        </button>
+                                    </form>
+                                }
+
+                                <form action="/Banner/XoaBanner" method="post">
+                                    <input type="hidden" name="MaBanner" value="@item.MaBanner" />
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                                        <i class="bi bi-trash"></i> Xóa
+                                    </button>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        }
+    </div>
+    <div class="pagination-box d-flex justify-content-between align-items-center mt-2 px-5">
+        <span class="text-muted">
+            Trang @Model.PageNumber / @Model.PageCount
+        </span>
+
+        <div class="d-flex gap-2">
+
+            <a href="@Url.Action("QuanLyBanner", new {
+            page = Model.PageNumber - 1,
+            BatDau = Request["BatDau"],
+            KetThuc = Request["KetThuc"]
+        })"
+               class="btn btn-outline-secondary btn-sm btn-custom @(Model.PageNumber == 1 ? "disabled" : "")">
+                &lt;
+            </a>
+
+            @for (int i = 1; i <= Model.PageCount; i++)
+            {
+                <a href="@Url.Action("QuanLyBanner", new {
+                page = i,
+                BatDau = Request["BatDau"],
+                KetThuc = Request["KetThuc"]
+            })"
+                   class="btn btn-sm btn-custom @(i == Model.PageNumber ? "btn-primary" : "btn-outline-secondary")">
+                    @i
+                </a>
+            }
+
+            <a href="@Url.Action("QuanLyBanner", new {
+            page = Model.PageNumber + 1,
+            BatDau = Request["BatDau"],
+            KetThuc = Request["KetThuc"]
+        })"
+               class="btn btn-outline-secondary btn-sm btn-custom @(Model.PageNumber == Model.PageCount ? "disabled" : "")">
+                &gt;
+            </a>
+
+        </div>
+    </div>
+</div>

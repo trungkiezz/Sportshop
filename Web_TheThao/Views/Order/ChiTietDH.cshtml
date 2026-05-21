@@ -1,0 +1,311 @@
+﻿@model Web_TheThao.Models.DonHang
+
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    body {
+        background: #f4f6fb;
+    }
+
+    .card-ui {
+        background: #fff;
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+        border: none;
+        height: 100%;
+        margin-bottom: 16px; 
+    }
+
+    .table th {
+        font-size: 11px;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-top: none;
+    }
+
+    .product-img {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .status-badge {
+        background: #e0e7ff;
+        color: #4338ca;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .timeline {
+        position: relative;
+        padding-left: 30px;
+    }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 8px;
+            top: 5px;
+            bottom: 5px;
+            width: 2px;
+            background: #e5e7eb;
+        }
+
+    .timeline-item {
+        position: relative;
+        padding-bottom: 25px;
+    }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -26px;
+            top: 4px;
+            width: 10px;
+            height: 10px;
+            background: #6366f1;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 2px #6366f1;
+            z-index: 1;
+        }
+
+    @@media (max-width: 576px) {
+
+        .container {
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+        h4 {
+            font-size: 18px;
+        }
+
+        .card-ui {
+            padding: 16px;
+            border-radius: 14px;
+        }
+
+        .header-actions {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 10px;
+        }
+
+            .header-actions button {
+                width: 100%;
+            }
+
+        .col-lg-4 {
+            margin-top: 16px !important;
+        }
+
+        .table-responsive-mobile thead {
+            display: none;
+        }
+
+        .table-responsive-mobile tr {
+            display: block;
+            background: #fafafa;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .table-responsive-mobile td {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: none;
+            padding: 6px 0;
+            font-size: 13px;
+        }
+
+            .table-responsive-mobile td::before {
+                content: attr(data-label);
+                font-weight: 600;
+                font-size: 12px;
+                color: #888;
+            }
+
+            .table-responsive-mobile td:first-child {
+                display: block;
+                text-align: left;
+                padding-bottom: 10px;
+            }
+
+                .table-responsive-mobile td:first-child::before {
+                    display: block;
+                    margin-bottom: 6px;
+                }
+
+        .product-img {
+            width: 45px;
+            height: 45px;
+        }
+
+        .badge {
+            font-size: 11px;
+            padding: 4px 6px;
+        }
+        .btn-primary {
+            font-size: 14px;
+            padding: 10px;
+        }
+    }
+    @@media (max-width: 992px) {
+
+        .card-ui {
+            padding: 18px;
+        }
+
+        .col-lg-8, .col-lg-4 {
+            width: 100%;
+        }
+        .col-lg-4 {
+            margin-top: 16px;
+        }
+    }
+
+    @@media (min-width: 1200px) {
+        .container {
+            max-width: 1200px;
+        }
+
+        .card-ui:hover {
+            transform: translateY(-2px);
+            transition: 0.2s;
+        }
+    }
+</style>
+
+<div class="container mt-4 pb-5 mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 header-actions">
+        <div>
+            <h4 class="fw-bold mb-1">Đơn hàng: #@Model.MaDonHang</h4>
+            <span class="status-badge">
+                @switch (Model.TrangThaiDonHang)
+                {
+                    case 1:@:Chờ xác nhận
+                        break;
+                    case 2:@:Đang giao
+                        break;
+                    case 3:@:Đã giao
+                        break;
+                    case 4:@:Đã hủy
+                        break;
+                }
+            </span>
+        </div>
+
+        <button class="btn btn-white border shadow-sm px-4" onclick="window.print()">
+            🖨 In hóa đơn
+        </button>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card-ui mb-4">
+                <h6 class="fw-bold mb-4">Danh sách sản phẩm</h6>
+
+                <div class="table-responsive">
+                    <table class="table align-middle table-responsive-mobile">
+                        <thead>
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th class="text-center">Size/Màu</th>
+                                <th class="text-center">SL</th>
+                                <th class="text-end">Giá</th>
+                                <th class="text-end">Tổng</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model.ChiTietDonHangs)
+                            {
+                                <tr>
+                                    <td data-label="Sản phẩm">
+                                        <div class="d-flex align-items-start gap-2">
+                                            <img src="~/IMG/SanPham/@item.BienTheSanPham.SanPham.AnhBia" class="product-img" />
+                                            <div>
+                                                <div class="fw-bold">@item.BienTheSanPham.SanPham.TenSanPham</div>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td data-label="Size/Màu" class="text-md-center">
+                                        @if (item.BienTheSanPham.SanPham.DanhMuc.MaDanhMuc == 3)
+                                        {
+                                            <span class="badge bg-light text-dark border">@item.BienTheSanPham.MauSac.TenMau</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-light text-dark border">@item.BienTheSanPham.Size.TenSize</span>
+                                            <span class="badge bg-light text-dark border">@item.BienTheSanPham.MauSac.TenMau</span>
+                                        }
+
+                                    </td>
+
+                                    <td data-label="SL" class="text-md-center">@item.SoLuong</td>
+
+                                    <td data-label="Giá" class="text-md-end">
+                                        @String.Format("{0:N0}đ", item.DonGiaTaiThoiDiemMua)
+                                    </td>
+
+                                    <td data-label="Tổng" class="text-md-end fw-bold text-primary">
+                                        @String.Format("{0:N0}đ", item.SoLuong * item.DonGiaTaiThoiDiemMua)
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card-ui">
+                <h6 class="fw-bold mb-4">Thông tin giao hàng</h6>
+
+                <p class="fw-bold">@Model.TenNguoiNhan</p>
+                <p>@Model.SoDienThoaiNhan</p>
+                <p>@Model.DiaChiGiaoHang</p>
+
+                <hr />
+
+                <div class="d-flex justify-content-between">
+                    <span>Tạm tính</span>
+                    <span>@String.Format("{0:N0}đ", Model.TongTien)</span>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <span>Phí ship</span>
+                    <span class="text-success">Miễn phí</span>
+                </div>
+
+                <hr />
+
+                <div class="d-flex justify-content-between fw-bold">
+                    <span>Tổng cộng</span>
+                    <span class="text-primary">
+                        @String.Format("{0:N0}đ", Model.TongTien)
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

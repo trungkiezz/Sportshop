@@ -1,0 +1,310 @@
+﻿@model Web_TheThao.Models.QuanLyKhachHangModel
+
+@{
+    ViewBag.Title = "QuanLyTaiKhoan";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .avatar-img {
+        width: 55px;
+        height: 55px;
+        border-radius: 12px;
+        object-fit: cover;
+    }
+
+    .btn-action {
+        border-radius: 999px;
+        padding: 6px 16px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    @@media (min-width: 992px) {
+        .header-row {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 14px 20px;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .customer-row {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 16px;
+            padding: 18px 0;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+        }
+
+            .customer-row:hover {
+                box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+            }
+    }
+
+    @@media (max-width: 991.98px) {
+        .customer-card {
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .avatar-img {
+            width: 52px;
+            height: 52px;
+        }
+
+        .header-row {
+            display: none;
+        }
+    }
+
+    .pagination-box {
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+        padding: 14px 20px;
+    }
+
+    .btn-custom {
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-size: 14px;
+        min-width: 42px;
+    }
+</style>
+
+<div class="container py-4">
+    <div class="text-center mb-4 my-5">
+        <h2 class="fw-bold">Quản lý tài khoản</h2>
+        <small class="text-muted">Quản lý thông tin khách hàng và tài khoản hệ thống</small>
+    </div>
+
+    @if (TempData["TaoTK"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <b>@TempData["TaoTK"]</b>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["KhoaTK"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <b>@TempData["KhoaTK"]</b>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["MoKhoaTK"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <b>@TempData["MoKhoaTK"]</b>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["XoaTK"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <b>@TempData["XoaTK"]</b>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["KXoa"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <b>@TempData["KXoa"]</b>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="header-row d-none d-lg-flex mb-3 text-secondary fw-bold">
+        <div class="col-lg-3">Khách hàng</div>
+        <div class="col-lg-3">Thông tin liên hệ</div>
+        <div class="col-lg-2 text-center">Đơn hàng</div>
+        <div class="col-lg-2 text-center">Tổng chi tiêu</div>
+        <div class="col-lg-2 text-center">Hành động</div>
+    </div>
+
+
+    @foreach (var item in Model.TaiKhoan)
+    {
+        var DanhSachDonHang = Model.DonHang.Where(dh => dh.MaTaiKhoan == item.MaTaiKhoan).ToList();
+        var TongDonHang = DanhSachDonHang.Count();
+        var TongChiTieu = DanhSachDonHang.Where(dh => dh.TrangThaiDonHang == 3).Sum(t => t.TongTien);
+
+        <div class="customer-row d-none d-lg-flex align-items-center px-4">
+            <div class="col-lg-3 d-flex align-items-center">
+                <img src="~/IMG/TaiKhoan/@item.AnhDaiDien" class="avatar-img me-3" alt="Avatar" />
+                <div>
+                    <div class="fw-bold fs-5">@item.TenNguoiDung</div>
+                    <div class="text-muted small">ID: #@item.MaTaiKhoan</div>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="text-dark">
+                    @(item.Email.Length > 18 ? item.Email.Substring(0, 18) + "..." : item.Email)
+                </div>
+                <div class="text-muted small">@item.SoDienThoai</div>
+            </div>
+            <div class="col-lg-2 text-center">
+                <span class="badge rounded-pill bg-primary bg-opacity-10 text-dark px-3 py-2">
+                    @TongDonHang Đơn hàng
+                </span>
+            </div>
+            <div class="col-lg-2 text-center fw-bold">
+                @String.Format("{0:N0} đ", TongChiTieu)
+            </div>
+            <div class="col-lg-2 d-flex justify-content-center gap-2">
+                <a href="@Url.Action("SuaTaiKhoan","QLTK", new {MaTaiKhoan = item.MaTaiKhoan})"
+                   class="btn btn-outline-warning btn-sm btn-action">Sửa</a>
+
+                @if (item.An == 0)
+                {
+                    <a href="@Url.Action("KhoaTK","QLTK", new {MaTaiKhoan = item.MaTaiKhoan})"
+                       class="btn btn-outline-secondary btn-sm btn-action">Khóa</a>
+                }
+                else
+                {
+                    <a href="@Url.Action("MoKhoaTK","QLTK", new {MaTaiKhoan = item.MaTaiKhoan})"
+                       class="btn btn-outline-success btn-sm btn-action">Mở khóa</a>
+                }
+
+                <a href="@Url.Action("XoaTK","QLTK", new {MaTaiKhoan = item.MaTaiKhoan})"
+                   class="btn btn-outline-danger btn-sm btn-action">Xóa</a>
+            </div>
+        </div>
+
+
+
+        <div class="customer-card d-lg-none">
+            <div class="d-flex align-items-center mb-3">
+                <img src="~/IMG/TaiKhoan/@item.AnhDaiDien" class="avatar-img me-3" alt="Avatar" />
+                <div>
+                    <div class="fw-bold fs-5">@item.TenNguoiDung</div>
+                    <div class="text-muted small">ID: #@item.MaTaiKhoan</div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <strong>Email:</strong> @(item.Email.Length > 25 ? item.Email.Substring(0, 25) + "..." : item.Email)<br />
+                <strong>SĐT:</strong> @item.SoDienThoai
+            </div>
+
+            <div class="row text-center mb-3">
+                <div class="col-6">
+                    <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-3 py-2">
+                        @TongDonHang Đơn hàng
+                    </span>
+                </div>
+                <div class="col-6 fw-bold text-primary">
+                    @String.Format("{0:N0} đ", TongChiTieu)
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a href="@Url.Action("SuaTaiKhoan","QLTK", new {MaTaiKhoan = item.MaTaiKhoan})"
+                   class="btn btn-outline-warning btn-sm btn-action flex-fill">Sửa</a>
+
+                @if (item.An == 0)
+                {
+                    <a href="@Url.Action("KhoaTK","QLTK", new {MaTaiKhoan = item.MaTaiKhoan})"
+                       class="btn btn-outline-secondary btn-sm btn-action flex-fill">Khóa</a>
+                }
+                else
+                {
+                    <a href="@Url.Action("MoKhoaTK","QLTK", new {MaTaiKhoan = item.MaTaiKhoan})"
+                       class="btn btn-outline-success btn-sm btn-action flex-fill">Mở khóa</a>
+                }
+
+                <a href="@Url.Action("XoaTK","QLTK", new {MaTaiKhoan = item.MaTaiKhoan})"
+                   class="btn btn-outline-danger btn-sm btn-action flex-fill">Xóa</a>
+            </div>
+        </div>
+    }
+
+    <div class="pagination-box d-flex justify-content-between align-items-center mt-2">
+        <span class="text-muted">
+            Trang @Model.TaiKhoan.PageNumber / @Model.TaiKhoan.PageCount
+        </span>
+
+        <div class="d-flex gap-2">
+            <a href="@Url.Action("QuanLyTaiKhoan", new {
+                page = Model.TaiKhoan.PageNumber - 1,
+                BatDau = Request["BatDau"],
+                KetThuc = Request["KetThuc"]
+            })"
+               class="btn btn-outline-secondary btn-sm btn-custom @(Model.TaiKhoan.PageNumber == 1 ? "disabled" : "")">
+                &lt;
+            </a>
+
+            @for (int i = 1; i <= Model.TaiKhoan.PageCount; i++)
+            {
+                <a href="@Url.Action("QuanLyTaiKhoan", new {
+                    page = i,
+                    BatDau = Request["BatDau"],
+                    KetThuc = Request["KetThuc"]
+                })"
+                   class="btn btn-sm btn-custom @(i == Model.TaiKhoan.PageNumber ? "btn-primary" : "btn-outline-secondary")">
+                    @i
+                </a>
+            }
+
+            <a href="@Url.Action("QuanLyTaiKhoan", new {
+                page = Model.TaiKhoan.PageNumber + 1,
+                BatDau = Request["BatDau"],
+                KetThuc = Request["KetThuc"]
+            })"
+               class="btn btn-outline-secondary btn-sm btn-custom @(Model.TaiKhoan.PageNumber == Model.TaiKhoan.PageCount ? "disabled" : "")">
+                &gt;
+            </a>
+
+        </div>
+    </div>
+
+    <div class="mt-5 form-section bg-white shadow-sm rounded-4 p-4 p-md-5">
+        <h3 class="fw-bold mb-4">Tạo tài khoản mới</h3>
+
+        <form action="/QLTK/TaoTK/" method="post" class="row g-3">
+            <div class="col-md-6">
+                <input type="text" name="HoTen" class="form-control" placeholder="Họ và tên" required />
+            </div>
+            <div class="col-md-6">
+                <input type="email" name="Email" class="form-control" placeholder="Email" required />
+            </div>
+            <div class="col-md-6">
+                <input type="password" name="MatKhau" class="form-control" placeholder="Mật khẩu" required />
+            </div>
+            <div class="col-md-6">
+                <input type="tel" name="SoDienThoai" class="form-control" placeholder="Số điện thoại" required/>
+            </div>
+            <div class="col-12">
+                <input type="text" name="DiaChi" class="form-control" placeholder="Địa chỉ" required/>
+            </div>
+            <div class="col-md-6">
+                <input type="date" name="NgaySinh" class="form-control" required/>
+            </div>
+            <div class="col-md-6">
+                <select name="LoaiTaiKhoan" class="form-select">
+                    <option value="">Chọn vai trò</option>
+                    <option value="0">Quản lý</option>
+                    <option value="1">Khách hàng</option>
+                </select>
+            </div>
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="col-12">
+                    <div class="alert alert-danger">@TempData["Error"]</div>
+                </div>
+            }
+
+            <div class="col-12 mt-3">
+                <button type="submit" class="btn btn-dark px-5 py-2 fw-semibold">
+                    Tạo tài khoản
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,85 @@
+﻿@model Web_TheThao.Models.DonHang
+
+@{
+    ViewBag.Title = "DanhGiaSP";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container p-4">
+    <h5 class="fw-bold mb-4">Đánh giá sản phẩm</h5>
+
+    <form action="/Product/DanhGiaSP" method="post">
+        <input type="hidden" name="MaDonHang" value="@Model.MaDonHang" />
+
+        @foreach (var group in Model.ChiTietDonHangs.GroupBy(x => x.BienTheSanPham.MaSanPham))
+        {
+            var item = group.First();
+            var bt = item.BienTheSanPham;
+            var sp = bt.SanPham;
+
+                int maTK = 0;
+                if (Session["MaTK"] != null)
+                {
+                    maTK = int.Parse(Session["MaTK"].ToString());
+                }
+            
+                var daDanhGia = sp.DanhGias.Any(dg =>
+                     dg.MaTaiKhoan == maTK &&
+                     dg.MaDonHang == Model.MaDonHang &&
+                     dg.MaSanPham == sp.MaSanPham
+                );
+
+            <div class="border rounded p-3 mb-3">
+
+                <div class="d-flex align-items-center mb-2">
+                    <img src="~/IMG/SanPham/@sp.AnhBia"
+                         style="width:70px;height:70px;object-fit:cover"
+                         class="border rounded" />
+
+                    <div class="ms-3">
+                        <b>@sp.TenSanPham</b><br />
+                        <small class="text-muted">
+                            @bt.MauSac.TenMau - Size @bt.Size.TenSize
+                        </small><br />
+
+                        <small>Số lượng: x @group.Sum(x => x.SoLuong)</small>
+                    </div>
+                </div>
+
+                @if (!daDanhGia)
+                {
+                    <div class="mb-2 d-flex gap-3">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <label>
+                                <input type="radio"
+                                       name="SoDiem_@sp.MaSanPham"
+                                       value="@i"
+                                       required />
+                                <span class="text-warning">@i ⭐</span>
+                            </label>
+                        }
+                    </div>
+
+                    <textarea name="NoiDung_@sp.MaSanPham"
+                              class="form-control"
+                              rows="2"
+                              required></textarea>
+                }
+                else
+                {
+                    <div class="alert alert-success mt-2 mb-0">
+                        ✔ Bạn đã đánh giá sản phẩm này
+                    </div>
+                }
+
+            </div>
+        }
+
+        <div class="text-end mt-3">
+            <button type="submit" class="btn btn-primary px-4">
+                Gửi đánh giá
+            </button>
+        </div>
+    </form>
+</div>
